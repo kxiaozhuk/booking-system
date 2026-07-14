@@ -1,0 +1,171 @@
+/* pages/orders/orders.wxss */
+
+/* 标签栏 */
+.tab-bar {
+  display: flex;
+  background: var(--weui-BG-2);
+  padding: 0 10rpx;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 26rpx;
+  color: var(--weui-FG-2);
+  position: relative;
+}
+
+.tab-item.active {
+  color: var(--weui-BRAND);
+  font-weight: 600;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 4rpx;
+  background: var(--weui-BRAND);
+  border-radius: 2rpx;
+}
+
+/* 订单列表 */
+
+.order-card {
+  background: var(--weui-BG-2);
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+  padding: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid var(--weui-FG-3);
+  margin-bottom: 16rpx;
+}
+
+.order-no {
+  font-size: 24rpx;
+  color: var(--weui-FG-2);
+  font-family: monospace;
+}
+
+.status-tag {
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.status-tag.PENDING_PAYMENT {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-tag.PAID {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.status-tag.CONFIRMED {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-tag.COMPLETED {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-tag.CANCELLED {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.card-body {
+  margin-bottom: 16rpx;
+}
+
+.card-row {
+  display: flex;
+  padding: 4rpx 0;
+  font-size: 26rpx;
+}
+
+.card-row .label {
+  width: 80rpx;
+  color: var(--weui-FG-2);
+  flex-shrink: 0;
+}
+
+.card-row .value {
+  color: var(--weui-FG-0);
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--weui-FG-3);
+  margin-bottom: 16rpx;
+}
+
+.price {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--weui-RED);
+}
+
+.duration {
+  font-size: 24rpx;
+  color: var(--weui-FG-2);
+}
+
+.card-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 12rpx 0;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  border: none;
+  text-align: center;
+}
+
+.action-btn.primary {
+  background: var(--weui-BRAND);
+  color: #fff;
+}
+
+.action-btn.danger {
+  background: #dc3545;
+  color: #fff;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: var(--weui-FG-2);
+  margin-top: 20rpx;
+}

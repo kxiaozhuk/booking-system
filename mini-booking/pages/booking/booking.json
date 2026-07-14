@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "预订房间",
+  "usingComponents": {
+    "room-card": "/components/room-card/room-card"
+  }
+}

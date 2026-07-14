@@ -1,0 +1,340 @@
+/* pages/admin/store-gallery/store-gallery.wxss - 使用全局WeUI样式 */
+
+/* 店铺图库页面特有样式 */
+.page-header {
+  background: linear-gradient(135deg, var(--weui-BLUE) 0%, var(--weui-INDIGO) 100%);
+}
+
+.upload-btn {
+  background: var(--weui-WHITE);
+  color: var(--weui-BLUE);
+  padding: 12rpx 24rpx;
+  border-radius: 24rpx;
+  font-size: 26rpx;
+}
+
+/* 其他管理页面样式已提取到app.wxss */
+
+/* 店铺信息卡片 */
+.store-info-card {
+  background: var(--weui-BG-2);
+  margin: 24rpx;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.store-header {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.store-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  background: var(--weui-BG-5);
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.store-emoji {
+  font-size: 48rpx;
+}
+
+.store-details {
+  flex: 1;
+}
+
+.store-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--weui-FG-0);
+  margin-bottom: 8rpx;
+}
+
+.store-desc {
+  font-size: 24rpx;
+  color: var(--weui-FG-2);
+  line-height: 1.4;
+}
+
+/* 图片统计 */
+.gallery-stats {
+  display: flex;
+  gap: 32rpx;
+  padding: 20rpx;
+  background: var(--weui-BG-5);
+  border-radius: 12rpx;
+}
+
+.stat-item {
+  text-align: center;
+  flex: 1;
+}
+
+.stat-number {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--weui-BLUE);
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: var(--weui-FG-2);
+}
+
+/* 图片网格 */
+.gallery-section {
+  padding: 0 24rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--weui-FG-0);
+  margin: 24rpx 0 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.title-icon {
+  font-size: 24rpx;
+  color: var(--weui-BLUE);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.gallery-item {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--weui-BG-5);
+  border-radius: 12rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.gallery-item:active {
+  transform: scale(0.95);
+}
+
+.gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--weui-FG-2);
+}
+
+.placeholder-icon {
+  font-size: 48rpx;
+  margin-bottom: 8rpx;
+}
+
+.placeholder-text {
+  font-size: 20rpx;
+  text-align: center;
+  padding: 0 12rpx;
+}
+
+/* 图片操作按钮 */
+.image-actions {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  display: flex;
+  gap: 8rpx;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .image-actions,
+.gallery-item:active .image-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  width: 48rpx;
+  height: 48rpx;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--weui-WHITE);
+  font-size: 20rpx;
+  backdrop-filter: blur(4rpx);
+}
+
+.action-btn.delete {
+  background: rgba(255, 59, 48, 0.8);
+}
+
+.action-btn.set-cover {
+  background: rgba(7, 193, 96, 0.8);
+}
+
+/* 封面标识 */
+.cover-badge {
+  position: absolute;
+  top: 8rpx;
+  left: 8rpx;
+  background: var(--weui-BRAND);
+  color: var(--weui-WHITE);
+  padding: 6rpx 12rpx;
+  border-radius: 12rpx;
+  font-size: 18rpx;
+  font-weight: 500;
+  backdrop-filter: blur(4rpx);
+}
+
+/* 上传区域 */
+.upload-area {
+  margin: 24rpx;
+  padding: 40rpx;
+  background: var(--weui-BG-2);
+  border: 2rpx dashed var(--weui-FG-3);
+  border-radius: 16rpx;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.upload-area.active {
+  border-color: var(--weui-BLUE);
+  background: rgba(16, 174, 255, 0.05);
+}
+
+.upload-icon {
+  font-size: 64rpx;
+  color: var(--weui-FG-2);
+  margin-bottom: 16rpx;
+}
+
+.upload-text {
+  font-size: 28rpx;
+  color: var(--weui-FG-0);
+  margin-bottom: 8rpx;
+}
+
+.upload-hint {
+  font-size: 22rpx;
+  color: var(--weui-FG-2);
+  line-height: 1.4;
+}
+
+/* 图片预览模态框 */
+.preview-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.preview-image {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 12rpx;
+}
+
+.preview-close {
+  position: absolute;
+  top: 80rpx;
+  right: 40rpx;
+  width: 60rpx;
+  height: 60rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--weui-WHITE);
+  font-size: 32rpx;
+  backdrop-filter: blur(4rpx);
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx;
+  color: var(--weui-FG-2);
+}
+
+.loading-icon {
+  font-size: 48rpx;
+  margin-bottom: 16rpx;
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 空状态 */
+.empty-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+  color: var(--weui-FG-2);
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: var(--weui-FG-2);
+  margin-bottom: 30rpx;
+}
+
+/* 响应式适配 */
+@media (max-width: 750rpx) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12rpx;
+  }
+}
+
+@media (max-width: 500rpx) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 16rpx;
+  }
+  
+  .gallery-item {
+    aspect-ratio: 16/9;
+  }
+}

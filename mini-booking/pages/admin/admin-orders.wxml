@@ -1,0 +1,81 @@
+<!-- pages/admin/admin-orders.wxml -->
+<view class="page">
+  <!-- 统计概览 -->
+  <view class="stats-row">
+    <view class="stat-item {{currentTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">
+      <text class="stat-value">{{stats.total}}</text>
+      <text class="stat-label">全部</text>
+    </view>
+    <view class="stat-item {{currentTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">
+      <text class="stat-value">{{stats.pending}}</text>
+      <text class="stat-label">待处理</text>
+    </view>
+    <view class="stat-item {{currentTab === 'confirmed' ? 'active' : ''}}" bindtap="switchTab" data-tab="confirmed">
+      <text class="stat-value">{{stats.confirmed}}</text>
+      <text class="stat-label">已确认</text>
+    </view>
+    <view class="stat-item {{currentTab === 'completed' ? 'active' : ''}}" bindtap="switchTab" data-tab="completed">
+      <text class="stat-value">{{stats.completed}}</text>
+      <text class="stat-label">已完成</text>
+    </view>
+    <view class="stat-item {{currentTab === 'cancelled' ? 'active' : ''}}" bindtap="switchTab" data-tab="cancelled">
+      <text class="stat-value">{{stats.cancelled}}</text>
+      <text class="stat-label">已取消</text>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <view class="order-card" wx:for="{{filteredOrders}}" wx:key="id" bindtap="viewDetail" data-id="{{item.id}}">
+      <view class="card-header">
+        <text class="order-no">{{item.orderNumber}}</text>
+        <view class="status-tag {{item.status}}">{{item.statusText}}</view>
+      </view>
+      <view class="card-body">
+        <view class="card-row">
+          <text class="label">店铺</text>
+          <text class="value">{{item.storeName}}</text>
+        </view>
+        <view class="card-row">
+          <text class="label">房间</text>
+          <text class="value">{{item.roomName}}（{{item.gameType}} · {{item.capacity}}人）</text>
+        </view>
+        <view class="card-row">
+          <text class="label">时间</text>
+          <text class="value">{{item.bookingDate}} {{item.startTime}}-{{item.endTime}}</text>
+        </view>
+        <view class="card-row">
+          <text class="label">联系人</text>
+          <text class="value">{{item.contactName}} {{item.contactPhone}}</text>
+        </view>
+        <view class="card-row" wx:if="{{item.remark}}">
+          <text class="label">备注</text>
+          <text class="value">{{item.remark}}</text>
+        </view>
+      </view>
+      <view class="card-footer">
+        <text class="price">{{item.displayAmount}}</text>
+        <text class="duration">{{item.duration}}小时 · {{item.userCount}}人</text>
+      </view>
+      <view class="card-actions" catchtap="stopPropagation">
+        <button wx:if="{{item.status === 'PENDING_PAYMENT' || item.status === 'PENDING_CONFIRM'}}"
+                class="action-btn primary" bindtap="confirmOrder" data-id="{{item.id}}">确认</button>
+        <button wx:if="{{item.status === 'CONFIRMED' || item.status === 'PAID' || item.status === 'IN_USE'}}"
+                class="action-btn primary" bindtap="completeOrder" data-id="{{item.id}}">完成</button>
+        <button class="action-btn danger" bindtap="cancelOrder" data-id="{{item.id}}"
+                wx:if="{{item.status !== 'CANCELLED' && item.status !== 'COMPLETED'}}">取消</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && filteredOrders.length === 0}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无订单数据</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="weui-loadmore" wx:if="{{loading}}">
+    <view class="weui-loadmore__tips">加载中...</view>
+  </view>
+</view>

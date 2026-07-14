@@ -1,0 +1,90 @@
+<!-- pages/room-detail/room-detail.wxml -->
+<view class="page">
+  <!-- 房间头部信息 -->
+  <view class="room-header">
+    <view class="room-title-section">
+      <text class="room-name">{{room.name}}</text>
+      <view class="room-status {{room.status}}">
+        {{getStatusText(room.status)}}
+      </view>
+    </view>
+    
+    <view class="store-info" bindtap="navigateToStore">
+      <view class="store-name">
+        <text class="store-icon">🏪</text>
+        <text>{{store.name}}</text>
+      </view>
+      <view class="store-address">
+        <text class="address-icon">📍</text>
+        <text>{{store.address}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 房间基本信息 -->
+  <view class="info-section">
+    <view class="section-title">
+      <text class="title-icon">📋</text>
+      <text>基本信息</text>
+    </view>
+    
+    <view class="info-grid">
+      <view class="info-item">
+        <text class="weui-grid__icon">🎮</text>
+        <text class="weui-grid__label">游戏类型</text>
+        <text class="info-value">{{room.gameType}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="weui-grid__icon">👥</text>
+        <text class="weui-grid__label">可容纳</text>
+        <text class="info-value">{{room.capacity}}人</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="weui-grid__icon">💰</text>
+        <text class="weui-grid__label">价格</text>
+        <text class="info-value price">¥{{room.hourlyPrice}}/小时</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="weui-grid__icon">🕒</text>
+        <text class="weui-grid__label">营业时间</text>
+        <text class="info-value">{{store.openTime}} - {{store.closeTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设备配置 -->
+  <view class="equipment-section">
+    <view class="section-title">
+      <text class="title-icon">🎯</text>
+      <text>设备配置</text>
+    </view>
+    <view class="equipment-list">
+      <view class="equipment-tag" wx:for="{{equipmentList}}" wx:key="*this">
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 房间描述 -->
+  <view class="description-section">
+    <view class="section-title">
+      <text class="title-icon">💬</text>
+      <text>房间介绍</text>
+    </view>
+    <text class="description-text">{{room.description}}</text>
+  </view>
+
+  <!-- 底部预订按钮 -->
+  <view class="bottom-bar">
+    <view class="price-info">
+      <text class="price-label">参考价格</text>
+      <text class="price-value">¥{{room.hourlyPrice}}/小时</text>
+    </view>
+    <button class="weui-btn weui-btn_primary" bindtap="navigateToBooking">
+      立即预订
+    </button>
+  </view>
+</view>

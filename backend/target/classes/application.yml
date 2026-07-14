@@ -1,0 +1,37 @@
+server:
+  port: 8081
+
+spring:
+  # H2 内存数据库（开发环境）
+  datasource:
+    url: jdbc:h2:mem:game_booking;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  # H2 Web 控制台（开发调试用，访问 http://localhost:8080/h2-console）
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # 启动时自动执行建表和数据脚本
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-h2.sql
+      data-locations: classpath:data-h2.sql
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  interceptors:
+    - com.example.booking.interceptor.TenantInterceptor
+
+jwt:
+  secret: change_this_to_a_strong_secret_key
+  expiration: 3600000

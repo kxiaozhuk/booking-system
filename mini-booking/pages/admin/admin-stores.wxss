@@ -1,0 +1,526 @@
+/* pages/admin/admin-stores.wxss - 使用全局WeUI样式 */
+
+/* 操作栏 */
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 20rpx;
+  background: var(--weui-BG-2);
+  margin: 20rpx;
+  border-radius: 14rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.action-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--weui-FG-0);
+}
+
+/* 浮动新增按钮 */
+.fab {
+  position: fixed;
+  bottom: 40rpx;
+  right: 40rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: var(--weui-BRAND);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(7, 193, 96, 0.35);
+  z-index: 99;
+}
+
+.fab-icon {
+  font-size: 48rpx;
+  color: #fff;
+  font-weight: 300;
+}
+
+/* 店铺列表 */
+.store-list {
+  padding: 0 20rpx 120rpx;
+}
+
+/* 店铺图片容器 */
+.store-image-container {
+  width: 120rpx;
+  height: 120rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.store-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 12rpx;
+  background-color: var(--weui-BG-5);
+}
+
+.store-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: var(--weui-BG-5);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-icon {
+  font-size: 48rpx;
+  color: var(--weui-FG-2);
+}
+
+/* 店铺详情 */
+.store-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8rpx;
+}
+
+.label {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: var(--weui-FG-1);
+  min-width: 120rpx;
+}
+
+.value {
+  flex: 1;
+  font-size: 24rpx;
+  color: var(--weui-FG-0);
+  line-height: 1.4;
+}
+
+.value.price {
+  color: var(--weui-RED);
+  font-weight: 600;
+}
+
+/* 店铺操作按钮 */
+.store-footer-actions {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 24rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid var(--weui-FG-3);
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.store-footer-actions .weui-btn {
+  flex: 1;
+  margin: 0;
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 24rpx;
+  padding: 0;
+  min-width: 0;
+}
+
+.store-footer-actions .weui-btn__mini {
+  padding: 0;
+  font-size: 24rpx;
+}
+
+/* 空状态按钮 */
+.empty-state .weui-btn {
+  margin-top: 20rpx;
+}
+
+/* 店铺卡片 - 优化版 */
+.store-card {
+  background: var(--weui-BG-2);
+  border-radius: 16rpx;
+  margin: 20rpx 0;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.store-card:active {
+  transform: scale(0.98);
+}
+
+/* 店铺头部 */
+.store-header {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+/* 店铺信息 */
+.store-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.store-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--weui-FG-0);
+  word-wrap: break-word;
+}
+
+/* 状态标签 */
+.store-status {
+  display: inline-block;
+  padding: 8rpx 16rpx;
+  border-radius: 24rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+  margin-top: 8rpx;
+  align-self: flex-start;
+}
+
+.store-status.status-available {
+  background-color: rgba(7, 193, 96, 0.1);
+  color: var(--weui-BRAND);
+}
+
+.store-status.status-maintenance {
+  background-color: rgba(255, 59, 48, 0.1);
+  color: var(--weui-RED);
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8rpx;
+}
+
+.info-label {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: var(--weui-FG-2);
+  min-width: 120rpx;
+}
+
+.info-value {
+  flex: 1;
+  font-size: 24rpx;
+  color: var(--weui-FG-0);
+  line-height: 1.4;
+}
+
+.info-value.revenue {
+  color: var(--weui-RED);
+  font-weight: 600;
+}
+
+/* 状态标签 */
+.store-status {
+  padding: 8rpx 16rpx;
+  border-radius: 24rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+  margin-left: 16rpx;
+}
+
+/* 模态框样式 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 90%;
+  max-width: 700rpx;
+  max-height: 85vh;
+  background: var(--weui-BG-2);
+  border-radius: 20rpx;
+  overflow: hidden;
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50rpx) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 1rpx solid var(--weui-FG-3);
+  background: linear-gradient(135deg, var(--weui-BRAND) 0%, var(--weui-BLUE) 100%);
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--weui-WHITE);
+}
+
+.modal-close {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: 300;
+}
+
+.modal-body {
+  padding: 32rpx;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.form-group {
+  margin-bottom: 32rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: var(--weui-FG-0);
+  margin-bottom: 16rpx;
+  font-weight: 500;
+}
+
+.form-input {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 24rpx;
+  background: var(--weui-BG-5);
+  border: 1rpx solid var(--weui-FG-3);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: var(--weui-FG-0);
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: var(--weui-BRAND);
+  background: var(--weui-BG-2);
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 20rpx 24rpx;
+  background: var(--weui-BG-5);
+  border: 1rpx solid var(--weui-FG-3);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: var(--weui-FG-0);
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  line-height: 1.5;
+}
+
+.form-textarea:focus {
+  border-color: var(--weui-BRAND);
+  background: var(--weui-BG-2);
+}
+
+/* 时间输入组 */
+.time-input-group {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.time-input {
+  flex: 1;
+}
+
+.time-separator {
+  font-size: 28rpx;
+  color: var(--weui-FG-2);
+  font-weight: bold;
+}
+
+/* 选择器样式 */
+.form-picker {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 24rpx;
+  background: var(--weui-BG-5);
+  border: 1rpx solid var(--weui-FG-3);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: var(--weui-FG-0);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.form-picker:active {
+  border-color: var(--weui-BRAND);
+  background: var(--weui-BG-2);
+}
+
+.picker-arrow {
+  font-size: 20rpx;
+  color: var(--weui-FG-2);
+}
+
+/* 图片上传区域 */
+.image-upload-section {
+  margin-top: 16rpx;
+}
+
+.image-preview {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.preview-img {
+  width: 100%;
+  height: 100%;
+}
+
+.image-actions {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.image-preview:active .image-actions {
+  opacity: 1;
+}
+
+/* 覆盖 WeUI 按钮默认样式以适应图片操作区域 */
+.image-actions .weui-btn {
+  min-height: auto;
+  padding: 12rpx 20rpx;
+  font-size: 24rpx;
+  margin: 0 4rpx;
+}
+
+.upload-btn {
+  width: 200rpx;
+  height: 200rpx;
+  min-height: auto;
+  border: 2rpx dashed var(--weui-FG-3);
+  border-radius: 12rpx;
+  background: var(--weui-BG-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  transition: all 0.3s ease;
+  padding: 20rpx;
+  margin: 0;
+}
+
+.upload-btn:active {
+  border-color: var(--weui-BRAND);
+  background: rgba(7, 193, 96, 0.1);
+}
+
+.upload-icon {
+  font-size: 48rpx;
+  color: var(--weui-FG-2);
+}
+
+.upload-btn text:last-child {
+  font-size: 24rpx;
+  color: var(--weui-FG-2);
+}
+
+.modal-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid var(--weui-FG-3);
+  background: var(--weui-BG-2);
+}
+
+.btn-cancel {
+  flex: 1;
+  height: 80rpx;
+  background: var(--weui-BG-5);
+  color: var(--weui-FG-0);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-save {
+  flex: 1;
+  height: 80rpx;
+  background: var(--weui-BRAND);
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 120rpx 40rpx;
+  color: var(--weui-FG-2);
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: var(--weui-FG-2);
+  margin-bottom: 30rpx;
+}

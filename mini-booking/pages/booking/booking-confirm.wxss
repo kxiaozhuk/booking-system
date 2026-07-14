@@ -1,0 +1,491 @@
+/* pages/booking/booking-confirm.wxss - 使用全局WeUI样式 */
+
+/* 状态区域 */
+.status-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 60rpx 40rpx;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 30rpx;
+}
+
+.status-section.PENDING_PAYMENT {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.status-section.PAID {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.status-section.CONFIRMED {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.status-section.COMPLETED {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.status-section.REFUNDED {
+  background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+}
+
+.status-section.CANCELLED {
+  background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+}
+
+.status-icon {
+  font-size: 80rpx;
+}
+
+.status-icon .icon {
+  font-size: 80rpx;
+}
+
+.status-text {
+  flex: 1;
+}
+
+.status-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+}
+
+.status-desc {
+  font-size: 26rpx;
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+/* 区块标题 */
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  padding-left: 10rpx;
+  border-left: 6rpx solid #007AFF;
+}
+
+/* 订单信息 */
+.order-section {
+  padding: 30rpx;
+}
+
+.order-card {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.order-number {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.order-status {
+  padding: 8rpx 16rpx;
+  border-radius: 16rpx;
+  font-size: 22rpx;
+  font-weight: bold;
+}
+
+.order-status.PENDING_PAYMENT {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.order-status.PAID {
+  background-color: #d1ecf1;
+  color: #0c5460;
+}
+
+.order-status.CONFIRMED {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.order-status.COMPLETED {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.order-status.REFUNDED {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.order-status.CANCELLED {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* 房间信息 */
+.room-info {
+  margin-bottom: 30rpx;
+}
+
+.store-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.room-name {
+  font-size: 28rpx;
+  color: #555;
+  margin-bottom: 15rpx;
+}
+
+.room-details {
+  display: flex;
+  gap: 20rpx;
+}
+
+.game-type, .capacity {
+  font-size: 24rpx;
+  color: #888;
+  background-color: #f8f9fa;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+/* 预订信息和联系信息 */
+.booking-info, .contact-info {
+  margin-bottom: 25rpx;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+  font-size: 26rpx;
+}
+
+.info-row:last-child {
+  margin-bottom: 0;
+}
+
+.info-row .label {
+  color: #666;
+  min-width: 140rpx;
+}
+
+.info-row .value {
+  color: #333;
+  flex: 1;
+}
+
+/* 费用明细 */
+.price-section {
+  padding: 0 30rpx 30rpx;
+}
+
+.price-card {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+  font-size: 26rpx;
+}
+
+.price-row .label {
+  color: #666;
+}
+
+.price-row .value {
+  color: #333;
+}
+
+.price-row .value.discount {
+  color: #dc3545;
+}
+
+.price-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.price-total .label {
+  color: #333;
+}
+
+.price-total .value.total {
+  color: #007AFF;
+}
+
+/* 温馨提示 */
+.tips-section {
+  padding: 0 30rpx 30rpx;
+}
+
+.tips-card {
+  background-color: #fff3cd;
+  border-radius: 12rpx;
+  padding: 25rpx;
+  border-left: 6rpx solid #ffc107;
+}
+
+.tips-title {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #856404;
+  margin-bottom: 15rpx;
+}
+
+.tips-icon {
+  font-size: 28rpx;
+}
+
+.tips-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.tip-item {
+  font-size: 24rpx;
+  color: #856404;
+  line-height: 1.5;
+}
+
+/* 支付信息 */
+.payment-section {
+  padding: 0 30rpx 30rpx;
+}
+
+.payment-card {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.payment-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+  font-size: 26rpx;
+}
+
+.payment-row:last-child {
+  margin-bottom: 0;
+}
+
+.payment-row .label {
+  color: #666;
+}
+
+.payment-row .value {
+  color: #333;
+}
+
+.payment-row .value.success {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.payment-row .value.refunded {
+  color: #ffc107;
+  font-weight: bold;
+}
+
+/* 使用说明 */
+.usage-section {
+  padding: 0 30rpx 30rpx;
+}
+
+.usage-card {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.usage-title {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.usage-icon {
+  font-size: 28rpx;
+}
+
+.usage-steps {
+  margin-bottom: 30rpx;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  margin-bottom: 15rpx;
+  font-size: 26rpx;
+}
+
+.step-number {
+  width: 40rpx;
+  height: 40rpx;
+  background-color: #007AFF;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: bold;
+}
+
+.step-text {
+  color: #333;
+  line-height: 1.5;
+}
+
+.qr-code {
+  text-align: center;
+  padding: 20rpx;
+  border: 2rpx dashed #ddd;
+  border-radius: 8rpx;
+  background-color: #f8f9fa;
+}
+
+.qr-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 取消信息 */
+.cancel-section {
+  padding: 0 30rpx 30rpx;
+}
+
+.cancel-card {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.cancel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+  font-size: 26rpx;
+}
+
+.cancel-row:last-child {
+  margin-bottom: 0;
+}
+
+.cancel-row .label {
+  color: #666;
+}
+
+.cancel-row .value {
+  color: #333;
+}
+
+/* 底部操作栏 */
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 12rpx 24rpx;
+  padding-bottom: calc(12rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10rpx);
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.08);
+  z-index: 100;
+}
+
+.bottom-actions .weui-btn {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 8rpx;
+  font-size: 24rpx;
+  line-height: 2.2;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 页面底部留白，避免被操作栏遮挡 */
+.page {
+  padding-bottom: 140rpx;
+  box-sizing: border-box;
+}
+.action-btn.warning {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.action-btn.secondary {
+  background-color: #f8f9fa;
+  color: #666;
+}
+
+.action-btn.primary {
+  background-color: #007AFF;
+  color: white;
+}
+
+.action-btn.danger {
+  background-color: #dc3545;
+  color: white;
+}

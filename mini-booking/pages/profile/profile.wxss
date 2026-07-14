@@ -1,0 +1,143 @@
+/* pages/profile/profile.wxss */
+
+/* 用户面板 */
+.user-panel {
+  background-color: var(--weui-BG-2);
+  margin-bottom: 24rpx;
+  padding: 32rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.user-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background-color: var(--weui-BG-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-emoji {
+  font-size: 48rpx;
+}
+
+.user-detail {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--weui-FG-0);
+  margin-bottom: 8rpx;
+}
+
+.user-phone {
+  font-size: 24rpx;
+  color: var(--weui-FG-2);
+  margin-bottom: 8rpx;
+}
+
+.user-role {
+  display: inline-block;
+  font-size: 20rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 16rpx;
+  font-weight: 500;
+}
+
+.user-role.admin {
+  background-color: rgba(255, 107, 107, 0.15);
+  color: #e74c3c;
+}
+
+.user-role.manager {
+  background-color: rgba(7, 193, 96, 0.15);
+  color: var(--weui-BRAND);
+}
+
+.user-role.customer {
+  background-color: rgba(25, 137, 250, 0.15);
+  color: var(--weui-BLUE);
+}
+
+.edit-btn {
+  flex-shrink: 0;
+}
+
+/* 登录提示 */
+.login-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 32rpx;
+}
+
+.login-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.login-text {
+  font-size: 28rpx;
+  color: var(--weui-FG-2);
+  margin-bottom: 32rpx;
+}
+
+/* 菜单区域 */
+.menu-section {
+  background-color: var(--weui-BG-2);
+  margin-bottom: 24rpx;
+}
+
+.menu-title {
+  font-size: 24rpx;
+  color: var(--weui-FG-2);
+  padding: 24rpx 32rpx 12rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  border-top: 1rpx solid var(--weui-FG-3);
+  transition: background-color 0.2s;
+}
+
+.menu-item:active {
+  background-color: var(--weui-BG-1);
+}
+
+.menu-item:first-child {
+  border-top: none;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+  width: 48rpx;
+  text-align: center;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--weui-FG-0);
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: var(--weui-FG-3);
+}
+
+.logout-item .menu-text {
+  color: var(--weui-RED);
+}

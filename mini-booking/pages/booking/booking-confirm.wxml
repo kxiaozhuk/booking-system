@@ -1,0 +1,214 @@
+<!-- pages/booking/booking-confirm.wxml -->
+<view class="page">
+  <!-- 状态显示 -->
+  <view class="status-section {{order.status}}">
+    <view class="status-icon">
+      <text class="icon">{{getStatusIcon(order.status)}}</text>
+    </view>
+    <view class="status-text">
+      <view class="status-title">{{getStatusTitle(order.status)}}</view>
+      <view class="status-desc">{{getStatusDesc(order.status)}}</view>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="order-section">
+    <view class="section-title">订单信息</view>
+    
+    <view class="order-card">
+      <view class="order-header">
+        <text class="order-number">{{order.orderNumber}}</text>
+        <view class="order-status {{order.status}}">
+          {{order.statusText}}
+        </view>
+      </view>
+      
+      <view class="order-content">
+        <!-- 房间信息 -->
+        <view class="room-info">
+          <view class="store-name">{{order.storeName}}</view>
+          <view class="room-name">{{order.roomName}}</view>
+          <view class="room-details">
+            <text class="game-type">{{order.gameType}}</text>
+            <text class="capacity">容纳{{order.capacity}}人</text>
+          </view>
+        </view>
+        
+        <!-- 预订信息 -->
+        <view class="booking-info">
+          <view class="info-row">
+            <text class="label">预订日期：</text>
+            <text class="value">{{order.bookingDate}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">时间段：</text>
+            <text class="value">{{order.startTime}}-{{order.endTime}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">预订时长：</text>
+            <text class="value">{{order.duration}}小时</text>
+          </view>
+          <view class="info-row">
+            <text class="label">使用人数：</text>
+            <text class="value">{{order.userCount}}人</text>
+          </view>
+        </view>
+        
+        <!-- 联系信息 -->
+        <view class="contact-info">
+          <view class="info-row">
+            <text class="label">联系人：</text>
+            <text class="value">{{order.contactName}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">联系电话：</text>
+            <text class="value">{{order.contactPhone}}</text>
+          </view>
+          <view class="info-row" wx:if="{{order.remark}}">
+            <text class="label">备注：</text>
+            <text class="value">{{order.remark}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 费用明细 -->
+  <view class="price-section">
+    <view class="section-title">费用明细</view>
+    
+    <view class="price-card">
+      <view class="price-row">
+        <text class="label">基础费用</text>
+        <text class="value">¥{{order.basePrice}}</text>
+      </view>
+      <view class="price-row" wx:if="{{order.discountAmount > 0}}">
+        <text class="label">优惠金额</text>
+        <text class="value discount">-¥{{order.discountAmount}}</text>
+      </view>
+      <view class="price-total">
+        <text class="label">实付金额</text>
+        <text class="value total">¥{{order.totalPrice}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作提示 -->
+  <view class="tips-section" wx:if="{{order.status === 'PENDING_PAYMENT'}}">
+    <view class="tips-card">
+      <view class="tips-title">
+        <text class="tips-icon">💡</text>
+        <text>温馨提示</text>
+      </view>
+      <view class="tips-content">
+        <view class="tip-item">• 订单已创建，请在15分钟内完成付款</view>
+        <view class="tip-item">• 超时未支付将自动取消订单</view>
+        <view class="tip-item">• 如有疑问可联系店铺：{{store.phone}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 支付信息 -->
+  <view class="payment-section" wx:if="{{order.status === 'PAID' || order.status === 'CONFIRMED' || order.status === 'COMPLETED' || order.status === 'REFUNDED'}}">
+    <view class="section-title">支付信息</view>
+    
+    <view class="payment-card">
+      <view class="payment-row">
+        <text class="label">支付方式</text>
+        <text class="value">{{order.paymentMethod || '微信支付'}}</text>
+      </view>
+      <view class="payment-row">
+        <text class="label">支付时间</text>
+        <text class="value">{{order.paymentTime || paymentTime}}</text>
+      </view>
+      <view class="payment-row">
+        <text class="label">支付状态</text>
+        <text class="value {{order.status === 'REFUNDED' ? 'refunded' : 'success'}}">{{order.status === 'REFUNDED' ? '已退款' : '已支付'}}</text>
+      </view>
+      <view class="payment-row" wx:if="{{order.refundTime}}">
+        <text class="label">退款时间</text>
+        <text class="value">{{order.refundTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 使用说明 -->
+  <view class="usage-section" wx:if="{{order.status === 'CONFIRMED'}}">
+    <view class="section-title">使用说明</view>
+    
+    <view class="usage-card">
+      <view class="usage-title">
+        <text class="usage-icon">📱</text>
+        <text>到店使用流程</text>
+      </view>
+      <view class="usage-steps">
+        <view class="step-item">
+          <view class="step-number">1</view>
+          <text class="step-text">在预订时间到达店铺</text>
+        </view>
+        <view class="step-item">
+          <view class="step-number">2</view>
+          <text class="step-text">向店长出示此订单信息</text>
+        </view>
+        <view class="step-item">
+          <view class="step-number">3</view>
+          <text class="step-text">店长确认后即可开始使用</text>
+        </view>
+      </view>
+      
+      <view class="qr-code" wx:if="{{false}}">
+        <!-- 预留二维码显示区域 -->
+        <text class="qr-text">订单二维码</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 取消原因 -->
+  <view class="cancel-section" wx:if="{{order.status === 'CANCELLED'}}">
+    <view class="section-title">取消信息</view>
+    
+    <view class="cancel-card">
+      <view class="cancel-row">
+        <text class="label">取消时间</text>
+        <text class="value">{{order.cancelTime}}</text>
+      </view>
+      <view class="cancel-row" wx:if="{{order.cancelReason}}">
+        <text class="label">取消原因</text>
+        <text class="value">{{order.cancelReason}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 底部操作栏 -->
+<view class="bottom-actions">
+  <button class="weui-btn weui-btn_default" bindtap="goToOrderList">
+    查看订单
+  </button>
+
+  <!-- 待付款状态的操作 -->
+  <button class="weui-btn weui-btn_primary" bindtap="continuePayment" wx:if="{{order.status === 'PENDING_PAYMENT'}}">
+    立即支付
+  </button>
+  <button class="weui-btn weui-btn_warn" bindtap="cancelOrder" wx:if="{{order.status === 'PENDING_PAYMENT'}}">
+    取消订单
+  </button>
+
+  <!-- 可使用状态的操作 -->
+  <button class="weui-btn weui-btn_primary" bindtap="checkInOrder" wx:if="{{order.status === 'CONFIRMED'}}">
+    到店核销
+  </button>
+  <button class="weui-btn weui-btn_default" bindtap="requestRefund" wx:if="{{order.status === 'CONFIRMED'}}">
+    申请退款
+  </button>
+
+  <!-- 已完成状态的操作 -->
+  <button class="weui-btn weui-btn_primary" bindtap="goToStore" wx:if="{{order.status === 'COMPLETED'}}">
+    再次预订
+  </button>
+
+  <!-- 通用操作 -->
+  <button class="weui-btn weui-btn_default" bindtap="contactStore" wx:if="{{order.status === 'PENDING_PAYMENT' || order.status === 'PAID' || order.status === 'CONFIRMED'}}">
+    联系店铺
+  </button>
+</view>

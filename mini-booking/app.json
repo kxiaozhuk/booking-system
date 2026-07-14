@@ -1,0 +1,61 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/stores/stores",
+    "pages/orders/orders",
+    "pages/profile/profile",
+    "pages/login/login",
+    "pages/searches/services",
+    "pages/admin/admin-stores",
+    "pages/admin/admin-rooms",
+    "pages/admin/admin-orders",
+    "pages/admin/admin-users",
+    "pages/admin/order-manage/order-manage",
+    "pages/admin/store-gallery/store-gallery",
+    "pages/store-detail/store-detail",
+    "pages/room-detail/room-detail",
+    "pages/booking/booking",
+    "pages/booking/booking-confirm",
+    "pages/payment/payment"
+  ],
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#007AFF",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/searches/services",
+        "text": "搜索",
+        "iconPath": "images/tab/stores.png",
+        "selectedIconPath": "images/tab/stores-active.png"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "订单",
+        "iconPath": "images/tab/orders.png",
+        "selectedIconPath": "images/tab/orders-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab/profile.png",
+        "selectedIconPath": "images/tab/profile-active.png"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "主机游戏预订平台",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "useExtendedLib": {}
+}

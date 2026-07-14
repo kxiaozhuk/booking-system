@@ -1,0 +1,104 @@
+<!-- pages/store-detail/store-detail.wxml -->
+<view class="page">
+  <!-- 店铺信息 -->
+  <view class="store-header">
+    <view class="store-images">
+      <swiper class="image-swiper" indicator-dots="true" wx:if="{{gallery.length > 0}}">
+        <swiper-item wx:for="{{gallery}}" wx:key="index">
+          <image src="{{item}}" mode="aspectFill" class="store-image" bindtap="previewImage" data-index="{{index}}" />
+        </swiper-item>
+      </swiper>
+      <view class="image-placeholder" wx:else>
+        <text class="image-icon">🎮</text>
+      </view>
+    </view>
+    
+    <view class="store-info">
+      <view class="store-title">
+        <text class="store-name">{{store.name}}</text>
+        <view class="store-status {{store.status === 'active' ? 'active' : 'inactive'}}">
+          {{store.status === 'active' ? '营业中' : '休息中'}}
+        </view>
+      </view>
+      
+      <view class="store-details">
+        <view class="detail-item clickable" bindtap="callStore">
+          <text class="icon">📞</text>
+          <text class="text">{{store.phone}}</text>
+        </view>
+        <view class="detail-item clickable" bindtap="showLocation">
+          <text class="icon">📍</text>
+          <text class="text">{{store.address}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="icon">⏰</text>
+          <text class="text">{{store.openTime}} - {{store.closeTime}}</text>
+          <view class="favorite-btn" bindtap="toggleFavorite">
+            <text class="heart-icon">{{isFavorited ? '❤️' : '🤍'}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="store-description-container">
+        <view class="description-carousel" wx:if="{{descriptionTexts.length > 1}}">
+          <!-- 轮播文字内容 -->
+          <view class="description-text-wrapper" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
+            <view 
+              class="description-text {{index === currentDescriptionIndex ? 'show' : 'hide'}}"
+              wx:for="{{descriptionTexts}}" 
+              wx:key="index"
+              wx:for-index="index"
+            >
+              {{item}}
+            </view>
+          </view>
+          
+          <!-- 轮播指示器 -->
+          <view class="carousel-indicators">
+            <view 
+              class="indicator {{index === currentDescriptionIndex ? 'active' : ''}}" 
+              wx:for="{{descriptionTexts}}" 
+              wx:key="index"
+              bindtap="switchDescription"
+              data-index="{{index}}"
+            ></view>
+          </view>
+        </view>
+        
+        <!-- 单行显示 -->
+        <view class="store-description single-line" wx:else>
+          {{descriptionTexts[0] || store.description}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 房间列表 -->
+  <view class="rooms-section">
+    <view class="section-title">房间列表</view>
+    <view class="rooms-grid">
+      <room-card
+        wx:for="{{rooms}}"
+        wx:key="id"
+        room="{{item}}"
+        showAdmin="{{isAdmin}}"
+        bind:tap="navigateToRoomDetail"
+        bind:editimage="editRoomImage"
+      />
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-actions">
+    <button class="weui-btn weui-btn_primary" bindtap="quickBook">
+      <text class="btn-icon">🎮</text>
+      立即预订
+    </button>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-rooms" wx:if="{{rooms.length === 0}}">
+    <text class="empty-icon">🏠</text>
+    <text class="empty-text">暂无房间信息</text>
+  </view>
+</view>

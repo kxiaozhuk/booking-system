@@ -1,0 +1,182 @@
+<!-- pages/admin/admin-rooms.wxml -->
+<view class="page">
+  <!-- 店铺筛选 + 新增按钮 -->
+  <view class="header-bar">
+    <picker class="store-picker-wrap" bindchange="onStoreChange" value="{{storeIndex}}" range="{{storeOptions}}" range-key="name">
+      <view class="store-picker">
+        <text class="picker-label">🏪</text>
+        <text class="picker-name">{{storeOptions[storeIndex].name}}</text>
+        <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+    <view class="add-btn" bindtap="addRoom">
+      <text class="add-icon">+</text>
+    </view>
+  </view>
+
+  <!-- 房间列表 -->
+  <view class="room-list">
+    <view class="room-card" wx:for="{{rooms}}" wx:key="id">
+      <view class="room-header">
+        <!-- 房间图片 -->
+        <view class="room-image-container">
+          <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" class="room-image" bindtap="previewRoomImage" data-src="{{item.image}}" />
+          <view wx:else class="room-image-placeholder">
+            <text class="placeholder-icon">🏠</text>
+          </view>
+        </view>
+        
+        <view class="room-info">
+          <view class="room-name">{{item.name}}</view>
+          <view class="room-status {{item.status}}">
+            {{getStatusText(item.status)}}
+          </view>
+        </view>
+      </view>
+
+      <view class="weui-grids">
+        <view class="weui-grid">
+          <text class="weui-grid__icon">📅</text>
+          <text class="weui-grid__label">今日预订</text>
+          <text class="info-value highlight">{{item.todayBookings}}单</text>
+        </view>
+        <view class="weui-grid">
+          <text class="weui-grid__icon">💵</text>
+          <text class="weui-grid__label">本月收入</text>
+          <text class="info-value price">¥{{item.monthlyRevenue}}</text>
+        </view> 
+      </view>
+
+      <view class="room-equipment">
+        <view class="section-header">
+          <text class="section-icon">🎯</text>
+          <text class="section-title">设备配置</text>
+        </view>
+        <view class="equipment-tags">
+          <text class="equipment-tag" wx:for="{{item.equipmentList}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+      <view class="weui-grids">
+        <view class="weui-grid">
+          <text class="weui-grid__icon">🎮</text>
+          <text class="weui-grid__label">游戏类型</text>
+          <text class="info-value">{{item.gameType}}</text>
+        </view>
+        <view class="weui-grid">
+          <text class="weui-grid__icon">👥</text>
+          <text class="weui-grid__label">可容纳</text>
+          <text class="info-value">{{item.capacity}}人</text>
+        </view>
+        <view class="weui-grid">
+          <text class="weui-grid__icon">💰</text>
+          <text class="weui-grid__label">价格</text>
+          <text class="info-value">¥{{item.hourlyPrice}}/小时</text>
+        </view> 
+        <view class="weui-grid">
+          <text class="weui-grid__icon">🕒</text>
+          <text class="weui-grid__label">营业时间</text>
+          <text class="info-value">{{item.availableStart}}-{{item.availableEnd}}</text>
+        </view>
+      </view>
+      <view class="room-description">
+        <view class="section-header">
+          <text class="section-icon">💬</text>
+          <text class="section-title">房间简介</text>
+        </view>
+        <text class="description-text">{{item.description}}</text>
+      </view>
+
+      <!-- 房间卡片底部操作按钮 -->
+      <view class="room-footer-actions">
+        <button class="weui-btn weui-btn_primary weui-btn__mini" bindtap="editRoom" data-id="{{item.id}}">编辑</button>
+        <button class="weui-btn weui-btn_warn weui-btn__mini" bindtap="deleteRoom" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{rooms.length === 0}}">
+    <text class="empty-icon">🏠</text>
+    <text class="empty-text">暂无房间信息</text>
+    <button class="weui-btn weui-btn_primary" bindtap="addRoom">添加第一个房间</button>
+  </view>
+</view>
+
+<!-- 编辑弹窗 -->
+<view class="modal-mask" wx:if="{{showEditModal}}" bindtap="closeModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">{{isEditing ? '编辑房间' : '新增房间'}}</text>
+      <view class="modal-close" bindtap="closeModal">✕</view>
+    </view>
+    
+    <view class="modal-body">
+      <view class="form-group">
+        <text class="form-label">房间名称</text>
+        <input class="form-input" placeholder="请输入房间名称" bindinput="onFormInput" data-field="name" value="{{formData.name}}" />
+      </view>
+      
+      <view class="form-group">
+        <text class="form-label">游戏类型</text>
+        <input class="form-input" placeholder="如：FPS/RTS、休闲/聚会、VR游戏" bindinput="onFormInput" data-field="gameType" value="{{formData.gameType}}" />
+      </view>
+      
+      <view class="form-group">
+        <text class="form-label">可容纳人数</text>
+        <input class="form-input" type="number" placeholder="请输入可容纳人数" bindinput="onFormInput" data-field="capacity" value="{{formData.capacity}}" />
+      </view>
+      
+      <view class="form-group">
+        <text class="form-label">每小时价格</text>
+        <input class="form-input" type="number" placeholder="请输入每小时价格" bindinput="onFormInput" data-field="hourlyPrice" value="{{formData.hourlyPrice}}" />
+      </view>
+      
+      <view class="form-group">
+        <text class="form-label">设备配置</text>
+        <input class="form-input" placeholder="请输入设备配置" bindinput="onFormInput" data-field="equipment" value="{{formData.equipment}}" />
+      </view>
+      
+      <view class="form-group">
+        <text class="form-label">房间简介</text>
+        <textarea class="form-textarea" placeholder="请输入房间简介" bindinput="onFormInput" data-field="description" value="{{formData.description}}" />
+      </view>
+      
+      <view class="form-group">
+        <text class="form-label">可预订时间</text>
+        <input class="form-input" placeholder="如：10:00-23:00" bindinput="onFormInput" data-field="availableTimes" value="{{formData.availableTimes}}" />
+      </view>
+      
+      <view class="form-group">
+        <text class="form-label">房间状态</text>
+        <picker bindchange="onStatusChange" value="{{statusIndex}}" range="{{statusOptions}}">
+          <view class="form-picker">
+            {{statusOptions[statusIndex]}}
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="form-group">
+        <text class="form-label">房间图片</text>
+        <view class="image-upload-section">
+          <view class="image-preview" wx:if="{{formData.image}}">
+            <image src="{{formData.image}}" mode="aspectFill" class="preview-img" bindtap="previewFormImage" />
+            <view class="image-actions">
+              <button class="weui-btn weui-btn_default weui-btn__mini info-btn" bindtap="showImageInfo">信息</button>
+              <button class="weui-btn weui-btn_warn weui-btn__mini remove-image-btn" bindtap="removeImage">删除</button>
+            </view>
+          </view>
+          <button class="weui-btn weui-btn_default upload-btn" bindtap="chooseImage" wx:else>
+            <text class="upload-icon">📷</text>
+            <text>选择图片</text>
+          </button>
+        </view>
+      </view>
+    </view>
+    
+    <view class="modal-footer">
+      <view class="btn-cancel" bindtap="closeModal">取消</view>
+      <view class="btn-save" bindtap="saveRoom">保存</view>
+    </view>
+  </view>
+</view>

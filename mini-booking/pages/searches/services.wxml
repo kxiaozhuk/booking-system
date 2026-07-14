@@ -1,0 +1,54 @@
+<!-- pages/searches/services.wxml -->
+<view class="page">
+  <!-- WeUI 搜索区域 -->
+  <mp-searchbar 
+    placeholder="搜索店铺" 
+    bindinput="onSearch" 
+    value="{{searchKeyword}}" 
+    focus="{{searchShowed}}"
+    show-cancel="{{false}}"
+    cancel-text="取消"
+    bindcancel="onSearchCancel"
+    bindconfirm="onSearchConfirm"
+    theme="light">
+  </mp-searchbar>
+  <!-- WeUI 搜索选项标签 -->
+  <view class="weui-flex">
+    <view class="weui-flex__item {{searchType === 'all' ? 'active' : ''}}" 
+          bindtap="switchSearchType" 
+          data-type="all">
+      全部
+    </view>
+    <view class="weui-flex__item {{searchType === 'nearest' ? 'active' : ''}}" 
+          bindtap="switchSearchType" 
+          data-type="nearest">
+      距离最近
+    </view>
+    <view class="weui-flex__item {{searchType === 'lowest' ? 'active' : ''}}" 
+          bindtap="switchSearchType" 
+          data-type="lowest">
+      价格最低
+    </view>
+    <view class="weui-flex__item {{searchType === 'frequent' ? 'active' : ''}}" 
+          bindtap="switchSearchType" 
+          data-type="frequent">
+      常去
+    </view>
+    <view class="weui-flex__item {{searchType === 'favorite' ? 'active' : ''}}" 
+          bindtap="switchSearchType" 
+          data-type="favorite">
+      收藏
+    </view>
+  </view>
+  <!-- WeUI 面板 - 店铺列表 -->
+  <store-card
+    wx:for="{{filteredItems}}"
+    wx:key="id"
+    store="{{item}}"
+    bind:tap="navigateToStoreDetail"
+  />
+  <!-- WeUI 空状态 -->
+  <view class="weui-loadmore weui-loadmore_line" wx:if="{{filteredItems.length === 0}}">
+    <view class="weui-loadmore__tips">暂无相关店铺</view>
+  </view>
+</view>

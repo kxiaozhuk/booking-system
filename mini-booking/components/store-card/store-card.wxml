@@ -1,0 +1,39 @@
+<!-- components/store-card/store-card.wxml -->
+<view class="store-card" bindtap="onTap" data-id="{{store.id}}">
+  <view class="store-image">
+    <text class="store-emoji">{{store.emoji || '🎮'}}</text>
+  </view>
+  <view class="store-info">
+    <view class="store-header">
+      <view class="store-name">{{store.name}}</view>
+      <view class="store-status {{isActive ? 'active' : 'inactive'}}">
+        {{isActive ? '营业中' : '休息中'}}
+      </view>
+    </view>
+    <view class="store-details">
+      <view class="detail-item">
+        <text class="detail-icon">📍</text>
+        <text class="detail-text">{{store.address}}</text>
+        <text class="distance" wx:if="{{store.distance !== undefined && store.distance !== null}}">{{store.distance}}km</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-icon">⏰</text>
+        <text class="detail-text">{{store.openTime}} - {{store.closeTime}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-icon">📞</text>
+        <text class="detail-text">{{store.phone}}</text>
+      </view>
+    </view>
+    <view class="store-footer">
+      <view class="price-info">
+        <text class="price-label">¥</text>
+        <text class="price-value">{{store.minPrice}}</text>
+        <text class="price-unit">/小时起</text>
+      </view>
+      <view class="room-count">
+        {{store.roomCount}}个房间
+      </view>
+    </view>
+  </view>
+</view>

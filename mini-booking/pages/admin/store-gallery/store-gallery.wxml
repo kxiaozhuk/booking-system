@@ -1,0 +1,82 @@
+<!-- pages/admin/store-gallery/store-gallery.wxml -->
+<view class="page">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">{{store.name}} - 相册管理</text>
+  </view>
+
+
+
+  <!-- 相册图片列表 -->
+  <scroll-view class="gallery-list" scroll-y>
+    <view class="gallery-grid">
+      <view class="gallery-item" wx:for="{{gallery}}" wx:key="index">
+        <view class="image-wrapper">
+          <image src="{{item}}" mode="aspectFill" class="gallery-img" bindtap="previewImage" data-index="{{index}}" />
+          <view class="image-actions">
+            <button class="weui-btn weui-btn_primary weui-btn__mini" wx:if="{{index !== 0}}" bindtap="setCover" data-index="{{index}}">
+              设为封面
+            </button>
+            <button class="weui-btn weui-btn_default weui-btn__mini" wx:else disabled>
+              当前封面
+            </button>
+            <button class="weui-btn weui-btn_default weui-btn__mini" bindtap="showImageInfo" data-index="{{index}}">
+              信息
+            </button>
+            <button class="weui-btn weui-btn_warn weui-btn__mini" bindtap="deleteImage" data-index="{{index}}">
+              删除
+            </button>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 添加图片占位符 -->
+      <view class="gallery-item add-placeholder" wx:if="{{gallery.length < 10}}" bindtap="addImage" bindlongpress="showAddOptions" hover-class="add-placeholder-hover">
+        <view class="add-content">
+          <text class="add-icon">📷</text>
+          <text class="add-hint">添加图片</text>
+          <text class="add-tip">轻触添加 | 长按选择</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{gallery.length === 0}}">
+      <text class="empty-icon">🖼️</text>
+      <text class="empty-text">暂无相册图片</text>
+    </view>
+  </scroll-view>
+
+  <!-- 提示信息 -->
+  <view class="tips-section">
+    <view class="tips-card">
+      <view class="tips-title">
+        <text class="tips-icon">💡</text>
+        <text>相册管理说明</text>
+      </view>
+      <view class="tips-content">
+        <view class="tip-item">• 最多可上传10张图片</view>
+        <view class="tip-item">• 第一张图片将作为店铺封面</view>
+        <view class="tip-item">• 支持从相册选择或拍照</view>
+        <view class="tip-item">• 图片自动保存到店铺专用目录</view>
+        <view class="tip-item">• 支持JPG、PNG格式，建议16:9比例</view>
+        <view class="tip-item">• 单张图片大小不超过5MB</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 图片预览弹窗 -->
+<view class="preview-modal" wx:if="{{showPreview}}" bindtap="closePreview">
+  <view class="preview-content" catchtap="stopPropagation">
+    <swiper class="preview-swiper" current="{{previewIndex}}" bindchange="onPreviewChange">
+      <swiper-item wx:for="{{gallery}}" wx:key="index">
+        <image src="{{item}}" mode="aspectFit" class="preview-image" />
+      </swiper-item>
+    </swiper>
+    <view class="preview-info">
+      <text class="preview-counter">{{previewIndex + 1}} / {{gallery.length}}</text>
+    </view>
+    <button class="weui-btn weui-btn_default weui-btn__mini close-preview-btn" bindtap="closePreview">×</button>
+  </view>
+</view>

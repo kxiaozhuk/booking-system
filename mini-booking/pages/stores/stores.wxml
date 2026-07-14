@@ -1,0 +1,61 @@
+<!-- pages/stores/stores.wxml -->
+<view class="page">
+  <!-- 搜索栏 -->
+  <mp-searchbar 
+    placeholder="搜索店铺名称" 
+    bindinput="onSearchInput" 
+    bindconfirm="onSearch"
+    value="{{searchKeyword}}"
+    focus="{{searchShow}}"
+  />
+
+  <!-- 筛选条件 -->
+  <mp-tabs 
+    tabs="{{sortTabs}}" 
+    activeTab="{{sortBy}}" 
+    bindchange="sortStores"
+  />
+
+  <!-- 店铺列表 -->
+  <scroll-view class="store-list" scroll-y>
+    <mp-cells>
+      <mp-cell 
+        wx:for="{{filteredStores}}" 
+        wx:key="id" 
+        bindtap="navigateToStoreDetail" 
+        data-id="{{item.id}}"
+        title="{{item.name}}"
+        inline-desc="{{item.address}}"
+        is-link
+      >
+        <view slot="icon" class="store-avatar">
+          <text class="store-emoji">🎮</text>
+        </view>
+        <view slot="footer">
+          <view class="store-status {{item.status === 'active' ? 'active' : 'inactive'}}">
+            {{item.status === 'active' ? '营业中' : '休息中'}}
+          </view>
+          <view class="store-details">
+            <view class="detail-item">
+              <text class="detail-icon">⏰</text>{{item.openTime.slice(0,5)}} - {{item.closeTime.slice(0,5)}}
+            </view>
+            <view class="detail-item">
+              <text class="detail-icon">📞</text>{{item.phone}}
+            </view>
+          </view>
+          <view class="store-footer">
+            <view class="price-info">
+              <text class="price-symbol">¥</text>
+              <text class="price-value">{{item.minPrice}}</text>
+              <text class="price-unit">/小时起</text>
+            </view>
+            <view class="room-count">{{item.roomCount}}个房间</view>
+          </view>
+        </view>
+      </mp-cell>
+    </mp-cells>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <mp-empty wx:if="{{filteredStores.length === 0}}" icon="🏪" description="暂无店铺信息" />
+</view>

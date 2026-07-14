@@ -1,0 +1,76 @@
+<!-- pages/index/index.wxml -->
+<view class="page">
+  <!-- WeUI 顶部工具栏 -->
+  <view class="weui-header">
+    <view class="">主机游戏预订</view>
+    <view class="weui-header__right">
+      <view class="scan-btn" bindtap="scanCode">
+        <text class="weui-icon">📷</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- WeUI 滚动区域 -->
+  <scroll-view class="weui-scroll__view" scroll-y>
+    <!-- WeUI 轮播图 -->
+    <swiper class="weui-swiper" indicator-dots="true" autoplay="true" interval="3000" duration="1000">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <view class="weui-slide">
+          <text class="weui-slide__text">{{item.text}}</text>
+        </view>
+      </swiper-item>
+    </swiper>
+
+    <!-- WeUI 网格布局 -->
+    <view class="weui-grids">
+      <view class="weui-grid" bindtap="navigateToStores">
+        <view class="weui-grid__icon">
+          <text class="grid-icon">🏪</text>
+        </view>
+        <view class="weui-grid__label">店铺列表</view>
+      </view>
+      <view class="weui-grid" bindtap="navigateToOrders">
+        <view class="weui-grid__icon">
+          <text class="grid-icon">📋</text>
+        </view>
+        <view class="weui-grid__label">我的订单</view>
+      </view>
+      <view class="weui-grid" bindtap="navigateToProfile">
+        <view class="weui-grid__icon">
+          <text class="grid-icon">👤</text>
+        </view>
+        <view class="weui-grid__label">个人中心</view>
+      </view>
+    </view>
+
+    <!-- WeUI 面板 - 推荐店铺 -->
+    <view class="weui-panel">
+      <view class="weui-panel__hd">推荐店铺</view>
+      <view class="weui-panel__bd">
+        <view class="store-cards">
+          <store-card
+            wx:for="{{recommendedStores}}"
+            wx:key="id"
+            store="{{item}}"
+            bind:tap="navigateToStoreDetail"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- WeUI 面板 - 热门房间 -->
+    <view class="weui-panel">
+      <view class="weui-panel__hd">热门房间</view>
+      <view class="weui-panel__bd">
+        <view class="room-cards">
+          <room-card
+            wx:for="{{popularRooms}}"
+            wx:key="id"
+            room="{{item}}"
+            bind:tap="navigateToRoomDetail"
+          />
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

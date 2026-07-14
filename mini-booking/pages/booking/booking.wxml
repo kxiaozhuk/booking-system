@@ -1,0 +1,178 @@
+<!-- pages/booking/booking.wxml -->
+<view class="page">
+  <!-- 房间选择区域 -->
+  <view class="room-section" wx:if="{{needSelectRoom}}">
+    <view class="section-title">选择房间</view>
+    <view class="room-list">
+      <room-card
+        wx:for="{{rooms}}"
+        wx:key="id"
+        room="{{item}}"
+        bind:tap="selectRoom"
+      />
+    </view>
+    
+    <view class="empty-rooms" wx:if="{{rooms.length === 0}}">
+      <text class="empty-text">该店铺暂无可预订房间</text>
+    </view>
+  </view>
+
+  <!-- 房间信息 -->
+  <view class="room-info-section" wx:else>
+    <room-card room="{{room}}" />
+  </view>
+
+  <!-- 预订表单 -->
+  <view class="booking-form" wx:if="{{!needSelectRoom}}">
+    <view class="form-section">
+      <view class="section-title">预订信息</view>
+      
+      <!-- 日期选择 -->
+      <view class="form-group">
+        <view class="form-label">预订日期</view>
+        <picker mode="date" bindchange="onDateChange" value="{{bookingDate}}" start="{{minDate}}">
+          <view class="picker">
+            {{bookingDate || '请选择预订日期'}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- 时间段选择 -->
+      <view class="form-group">
+        <view class="form-label">时间段</view>
+        <view class="time-slots">
+          <view 
+            class="time-slot {{item.disabled ? 'disabled' : ''}} {{item.selected ? 'selected' : ''}}"
+            wx:for="{{timeSlots}}" 
+            wx:key="id"
+            bindtap="selectTimeSlot"
+            data-index="{{index}}"
+          >
+            <view class="time-range">{{item.startTime}}-{{item.endTime}}</view>
+            <view class="price">¥{{item.price}}/小时</view>
+            <view class="status" wx:if="{{item.disabled}}">{{item.statusText}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 使用人数 -->
+      <view class="form-group">
+        <view class="form-label">使用人数</view>
+        <view class="number-input">
+          <view class="count-btn {{userCount <= 1 ? 'disabled' : ''}}" bindtap="decreaseCount">
+            <text class="count-icon">➖</text>
+          </view>
+          <input class="number-value" type="number" value="{{userCount}}" bindinput="onCountInput" />
+          <view class="count-btn {{userCount >= room.capacity ? 'disabled' : ''}}" bindtap="increaseCount">
+            <text class="count-icon">➕</text>
+          </view>
+        </view>
+        <view class="count-tip">最多容纳{{room.capacity}}人</view>
+      </view>
+
+      <!-- 预订时长（根据选择的时间段计算） -->
+      <view class="form-group" wx:if="{{duration > 0}}">
+        <view class="form-label">预订时长</view>
+        <view class="duration-display">
+          <text class="duration-value">{{duration}}小时</text>
+          <text class="duration-tip">（已选择{{selectedTimeSlots.length}}个时间段）</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 优惠信息 -->
+    <view class="form-section">
+      <view class="section-title">优惠信息</view>
+      
+      <view class="form-group">
+        <view class="form-label">优惠券</view>
+        <view class="coupon-selector" bindtap="showCouponList">
+          <text class="coupon-text">{{selectedCoupon ? selectedCoupon.name : '选择优惠券'}}</text>
+          <text class="arrow">></text>
+        </view>
+      </view>
+
+      <view class="form-group" wx:if="{{discountAmount > 0}}">
+        <view class="discount-info">
+          <text class="discount-label">优惠金额：</text>
+          <text class="discount-amount">-¥{{discountAmount}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 联系信息 -->
+    <view class="form-section">
+      <view class="section-title">联系信息</view>
+      
+      <view class="form-group">
+        <view class="form-label">联系人</view>
+        <input class="form-input" placeholder="请输入联系人姓名" bindinput="onContactInput" value="{{contactName}}" />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">联系电话</view>
+        <input class="form-input" type="number" placeholder="请输入联系电话" bindinput="onPhoneInput" value="{{contactPhone}}" />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">备注</view>
+        <textarea class="form-textarea" placeholder="如有特殊需求请在此说明" bindinput="onRemarkInput" value="{{remark}}" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 价格明细 -->
+  <view class="price-summary">
+    <view class="summary-row">
+      <text class="label">基础费用</text>
+      <text class="value">¥{{basePrice}}</text>
+    </view>
+    <view class="summary-row" wx:if="{{discountAmount > 0}}">
+      <text class="label">优惠金额</text>
+      <text class="value discount">-¥{{discountAmount}}</text>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-actions" wx:if="{{!needSelectRoom}}">
+    <view class="price-display">
+      <text class="total-label">总计：</text>
+      <text class="total-price">¥{{totalPrice}}</text>
+    </view>
+    <button class="weui-btn weui-btn_primary" bindtap="confirmBooking" disabled="{{!canBook}}">
+      确认预订
+    </button>
+  </view>
+</view>
+
+<!-- 优惠券列表弹窗 -->
+<view class="modal-mask" wx:if="{{showCouponModal}}" bindtap="closeCouponModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">选择优惠券</text>
+      <button class="weui-btn weui-btn_default weui-btn__mini close-btn" bindtap="closeCouponModal">×</button>
+    </view>
+    
+    <scroll-view class="coupon-list" scroll-y>
+      <view class="coupon-item {{item.id === selectedCouponId ? 'selected' : ''}}" 
+            wx:for="{{coupons}}" 
+            wx:key="id"
+            bindtap="selectCoupon"
+            data-id="{{item.id}}">
+        <view class="coupon-info">
+          <view class="coupon-name">{{item.name}}</view>
+          <view class="coupon-desc">{{item.description}}</view>
+          <view class="coupon-condition">{{item.condition}}</view>
+        </view>
+        <view class="coupon-amount">
+          <text class="amount">¥{{item.amount}}</text>
+          <text class="unit">优惠</text>
+        </view>
+      </view>
+      
+      <view class="no-coupon" bindtap="selectCoupon" data-id="">
+        不使用优惠券
+      </view>
+    </scroll-view>
+  </view>
+</view>

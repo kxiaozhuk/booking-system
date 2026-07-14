@@ -1,0 +1,91 @@
+<!-- pages/admin/admin-users.wxml -->
+<view class="page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索姓名或手机号" value="{{searchKeyword}}" bindinput="onSearchInput" />
+  </view>
+  
+  <!-- 统计概览 -->
+  <view class="stats-row">
+    <view class="stat-item {{currentTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">
+      <text class="stat-value">{{stats.total}}</text>
+      <text class="stat-label">全部</text>
+    </view>
+    <view class="stat-item {{currentTab === 'CUSTOMER' ? 'active' : ''}}" bindtap="switchTab" data-tab="CUSTOMER">
+      <text class="stat-value">{{stats.customers}}</text>
+      <text class="stat-label">客户</text>
+    </view>
+    <view class="stat-item {{currentTab === 'STORE_MANAGER' ? 'active' : ''}}" bindtap="switchTab" data-tab="STORE_MANAGER">
+      <text class="stat-value">{{stats.managers}}</text>
+      <text class="stat-label">店长</text>
+    </view>
+    <view class="stat-item {{currentTab === 'TENANT_ADMIN' ? 'active' : ''}}" bindtap="switchTab" data-tab="TENANT_ADMIN">
+      <text class="stat-value">{{stats.admins}}</text>
+      <text class="stat-label">管理员</text>
+    </view>
+  </view>
+
+  <!-- 用户列表 -->
+  <view class="user-list">
+    <view class="user-card" wx:for="{{filteredUsers}}" wx:key="id">
+      <view class="card-top">
+        <view class="user-avatar">{{item.avatar || '👤'}}</view>
+        <view class="user-info">
+          <text class="user-name">{{item.name}}</text>
+          <text class="user-phone">{{item.phone}}</text>
+        </view>
+        <view class="role-badge {{getRoleClass(item.role)}}">{{getRoleText(item.role)}}</view>
+        <view class="weui-icon-pencil" bindtap="editUser" data-id="{{item.id}}"></view>
+        <view wx:if="{{item.role !== 'TENANT_ADMIN'}}" class="weui-icon-delete weui-btn_warn" bindtap="deleteUser" data-id="{{item.id}}">
+        </view>
+      </view>
+
+      <view class="card-actions" wx:if="{{item.role === 'STORE_MANAGER'}}">
+        <view class="action-link" bindtap="viewStoreOrders" data-store-id="{{item.storeId}}">查看店铺订单 ›</view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && filteredUsers.length === 0}}">
+      <text class="empty-icon">👥</text>
+      <text class="empty-text">暂无用户数据</text>
+    </view>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="fab" bindtap="addUser">
+    <text class="fab-icon">+</text>
+  </view>
+</view>
+
+<!-- 编辑用户弹窗 -->
+<view class="modal-mask" wx:if="{{showEditModal}}" bindtap="closeEditModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">{{editingUser.id ? '编辑用户' : '添加用户'}}</text>
+      <view class="close-btn" bindtap="closeEditModal">✕</view>
+    </view>
+
+    <view class="modal-body">
+      <view class="form-group">
+        <text class="form-label">姓名</text>
+        <input class="form-input" placeholder="请输入姓名" value="{{editingUser.name}}" bindinput="onNameInput" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">手机号</text>
+        <input class="form-input" type="number" placeholder="请输入手机号" value="{{editingUser.phone}}" bindinput="onPhoneInput" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">角色</text>
+        <picker bindchange="onRoleChange" value="{{roleIndex}}" range="{{roleOptions}}" range-key="text">
+          <view class="picker">{{getRoleText(editingUser.role)}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="modal-footer">
+      <button class="action-btn default" bindtap="closeEditModal">取消</button>
+      <button class="action-btn primary" bindtap="saveUser">保存</button>
+    </view>
+  </view>
+</view>

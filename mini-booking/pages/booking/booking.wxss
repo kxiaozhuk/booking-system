@@ -1,0 +1,515 @@
+/* pages/booking/booking.wxss - 参照room-detail优化样式 */
+
+/* 空状态 */
+.empty-rooms {
+  text-align: center;
+  padding: 80rpx 0;
+  background: var(--weui-BG-2);
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: var(--weui-FG-2);
+}
+
+/* 房间信息区域 */
+.room-info-section {
+  margin: 20rpx;
+}
+
+/* 预订表单区域 */
+.booking-form {
+  margin: 0 20rpx 20rpx;
+}
+
+.form-section {
+  background: var(--weui-BG-2);
+  border-radius: 16rpx;
+  padding: 28rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.06);
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--weui-FG-0);
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 2rpx solid var(--weui-FG-4);
+}
+
+.form-group {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: var(--weui-FG-0);
+  margin-bottom: 15rpx;
+  font-weight: 500;
+}
+
+/* 表单输入 */
+.picker, .form-input, .form-textarea {
+  padding: 20rpx;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border: 1rpx solid var(--weui-FG-4);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: var(--weui-FG-0);
+  box-sizing: border-box;
+}
+
+.form-textarea {
+  height: 160rpx;
+}
+
+/* 时间段选择 - 参照room-detail风格 */
+.time-slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.time-slot {
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border: 2rpx solid var(--weui-FG-4);
+  border-radius: 12rpx;
+  padding: 20rpx;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.time-slot:active {
+  transform: scale(0.95);
+}
+
+.time-slot.disabled {
+  opacity: 0.5;
+  background: linear-gradient(135deg, #e9ecef 0%, #f1f3f5 100%);
+}
+
+.time-slot.selected {
+  border-color: var(--weui-BRAND);
+  background: linear-gradient(135deg, rgba(25, 137, 250, 0.15) 0%, rgba(25, 137, 250, 0.05) 100%);
+  box-shadow: 0 4rpx 12rpx rgba(25, 137, 250, 0.3);
+}
+
+.time-slot.selected::after {
+  content: '✓';
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  font-size: 24rpx;
+  color: var(--weui-BRAND);
+  font-weight: bold;
+}
+
+.time-slot .time-range {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--weui-FG-0);
+  margin-bottom: 8rpx;
+}
+
+.time-slot .price {
+  font-size: 24rpx;
+  color: var(--weui-RED);
+  font-weight: 700;
+}
+
+.time-slot.selected .price {
+  color: var(--weui-BRAND);
+}
+
+.time-slot .status {
+  font-size: 22rpx;
+  color: var(--weui-FG-2);
+  margin-top: 8rpx;
+  font-weight: 500;
+  padding: 4rpx 12rpx;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 12rpx;
+}
+
+/* 人数选择器 */
+.number-input {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  justify-content: center;
+  margin-bottom: 10rpx;
+  height: 60rpx;
+}
+
+.count-btn {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--weui-BRAND) 0%, var(--weui-BLUE) 100%);
+  color: var(--weui-WHITE);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 12rpx rgba(7, 193, 96, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.count-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 6rpx rgba(7, 193, 96, 0.2);
+}
+
+.count-btn.disabled {
+  background: var(--weui-FG-4);
+  box-shadow: none;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.count-icon {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.number-value {
+  width: 120rpx;
+  height: 60rpx;
+  min-height: 60rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border: 1rpx solid var(--weui-FG-4);
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--weui-FG-0);
+  box-sizing: border-box;
+  padding: 0 10rpx;
+  line-height: 58rpx;
+}
+
+.count-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--weui-FG-2);
+}
+
+/* 预订时长显示 */
+.duration-display {
+  padding: 20rpx;
+  background: linear-gradient(135deg, rgba(7, 193, 96, 0.08) 0%, rgba(25, 137, 250, 0.08) 100%);
+  border: 1rpx solid rgba(7, 193, 96, 0.2);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.duration-value {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--weui-BRAND);
+}
+
+.duration-tip {
+  font-size: 24rpx;
+  color: var(--weui-FG-1);
+}
+
+/* 优惠券选择器 */
+.coupon-selector {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border: 1rpx solid var(--weui-FG-4);
+  border-radius: 12rpx;
+}
+
+.coupon-text {
+  font-size: 28rpx;
+  color: var(--weui-FG-0);
+}
+
+.arrow {
+  font-size: 24rpx;
+  color: var(--weui-FG-2);
+}
+
+.discount-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx;
+  background: linear-gradient(135deg, rgba(7, 193, 96, 0.1) 0%, rgba(25, 137, 250, 0.1) 100%);
+  border-radius: 12rpx;
+  border: 1rpx solid rgba(7, 193, 96, 0.3);
+}
+
+.discount-label {
+  font-size: 26rpx;
+  color: var(--weui-BRAND);
+  font-weight: 500;
+}
+
+.discount-amount {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--weui-BRAND);
+}
+
+/* 价格明细 */
+.price-summary {
+  background: var(--weui-BG-2);
+  padding: 28rpx;
+  margin: 0 20rpx 20rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+  font-size: 26rpx;
+}
+
+.summary-row .label {
+  color: var(--weui-FG-1);
+}
+
+.summary-row .value {
+  color: var(--weui-FG-0);
+  font-weight: 500;
+}
+
+.summary-row .value.discount {
+  color: var(--weui-RED);
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 2rpx solid var(--weui-FG-4);
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.summary-total .label {
+  color: var(--weui-FG-0);
+}
+
+.summary-total .value {
+  color: var(--weui-RED);
+  font-size: 36rpx;
+}
+
+
+
+.price-display {
+  display: flex;
+  align-items: baseline;
+  flex: 1;
+}
+
+.total-label {
+  font-size: 22rpx;
+  color: var(--weui-FG-1);
+  margin-right: 8rpx;
+}
+
+.total-price {
+  font-size: 36rpx;
+  color: var(--weui-RED);
+  font-weight: 700;
+}
+
+/* 按钮 */
+.weui-btn {
+  margin: 0;
+  font-size: 28rpx;
+  line-height: 2.6;
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 12rpx rgba(7, 193, 96, 0.3);
+  transition: all 0.3s ease;
+}
+
+.weui-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 6rpx rgba(7, 193, 96, 0.2);
+}
+
+.weui-btn::after {
+  border: none;
+}
+
+.weui-btn_primary {
+  background: linear-gradient(135deg, var(--weui-BRAND) 0%, var(--weui-BLUE) 100%);
+  color: #ffffff !important;
+}
+
+.weui-btn_default {
+  background-color: #f7f7f7 !important;
+  color: #576b95 !important;
+  border: 1rpx solid var(--weui-FG-4);
+}
+
+.weui-btn__mini {
+  font-size: 24rpx;
+  line-height: 2.2;
+}
+
+/* 优惠券弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 90%;
+  max-height: 70%;
+  background-color: var(--weui-BG-2);
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 2rpx solid var(--weui-FG-4);
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--weui-FG-0);
+}
+
+.close-btn {
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 40rpx;
+  color: var(--weui-FG-2);
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.close-btn:active {
+  transform: rotate(90deg);
+}
+
+.close-btn::after {
+  border: none;
+}
+
+.coupon-list {
+  max-height: calc(70vh - 140rpx);
+  padding: 20rpx;
+}
+
+.coupon-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border: 2rpx solid var(--weui-FG-4);
+  border-radius: 12rpx;
+  margin-bottom: 15rpx;
+  transition: all 0.3s ease;
+}
+
+.coupon-item:active {
+  transform: scale(0.98);
+}
+
+.coupon-item.selected {
+  border-color: var(--weui-BRAND);
+  background: linear-gradient(135deg, rgba(25, 137, 250, 0.1) 0%, rgba(25, 137, 250, 0.05) 100%);
+  box-shadow: 0 4rpx 12rpx rgba(25, 137, 250, 0.2);
+}
+
+.coupon-info {
+  flex: 1;
+}
+
+.coupon-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--weui-FG-0);
+  margin-bottom: 8rpx;
+}
+
+.coupon-desc {
+  font-size: 24rpx;
+  color: var(--weui-FG-1);
+  margin-bottom: 5rpx;
+}
+
+.coupon-condition {
+  font-size: 22rpx;
+  color: var(--weui-FG-2);
+}
+
+.coupon-amount {
+  text-align: center;
+  margin-left: 20rpx;
+  padding-left: 20rpx;
+  border-left: 2rpx solid var(--weui-FG-4);
+}
+
+.amount {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--weui-RED);
+  display: block;
+}
+
+.unit {
+  font-size: 22rpx;
+  color: var(--weui-FG-1);
+}
+
+.no-coupon {
+  padding: 25rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border: 2rpx solid var(--weui-FG-4);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: var(--weui-FG-1);
+  transition: all 0.3s ease;
+}
+
+.no-coupon:active {
+  transform: scale(0.98);
+}

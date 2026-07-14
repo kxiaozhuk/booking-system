@@ -1,0 +1,286 @@
+/* pages/admin/admin-users.wxss */
+
+/* 统计概览 */
+.stats-row {
+  display: flex;
+  background: var(--weui-BG-2);
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 24rpx 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-item.active .stat-value {
+  color: var(--weui-BRAND);
+}
+
+.stat-value {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: var(--weui-FG-0);
+  margin-bottom: 6rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: var(--weui-FG-2);
+}
+
+/* 搜索栏 */
+.search-bar {
+  margin: 0 20rpx 20rpx;
+}
+
+.search-input {
+  width: 100%;
+  height: 72rpx;
+  padding: 0 24rpx;
+  background: var(--weui-BG-2);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: var(--weui-FG-0);
+  border: 1rpx solid var(--weui-FG-3);
+  box-sizing: border-box;
+}
+
+/* 用户列表 */
+.user-list {
+  padding: 0 20rpx 120rpx;
+}
+
+.user-card {
+  background: var(--weui-BG-2);
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.user-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: var(--weui-BG-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  flex-shrink: 0;
+}
+
+.user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--weui-FG-0);
+  margin-bottom: 6rpx;
+}
+
+.user-phone {
+  font-size: 24rpx;
+  color: var(--weui-FG-2);
+  font-family: monospace;
+}
+
+/* 角色标签 */
+.role-badge {
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.role-badge.admin {
+  background-color: rgba(220, 53, 69, 0.12);
+  color: #dc3545;
+}
+
+.role-badge.manager {
+  background-color: rgba(7, 193, 96, 0.12);
+  color: var(--weui-BRAND);
+}
+
+.role-badge.customer {
+  background-color: rgba(25, 137, 250, 0.12);
+  color: var(--weui-BLUE);
+}
+
+/* 行内图标按钮 */
+.icon-btn {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  flex-shrink: 0;
+}
+
+/* 店长查看订单链接 */
+.card-actions {
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--weui-FG-3);
+}
+
+.action-link {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--weui-BRAND);
+  padding: 8rpx 0;
+}
+
+/* 浮动添加按钮 */
+.fab {
+  position: fixed;
+  bottom: 40rpx;
+  right: 40rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: var(--weui-BRAND);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(7, 193, 96, 0.35);
+  z-index: 99;
+}
+
+.fab-icon {
+  font-size: 48rpx;
+  color: #fff;
+  font-weight: 300;
+}
+
+/* 编辑弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.modal-content {
+  width: 600rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.close-btn {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #999;
+}
+
+.modal-body {
+  padding: 32rpx;
+}
+
+.form-group {
+  margin-bottom: 28rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 26rpx;
+  color: var(--weui-FG-0);
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  padding: 0 20rpx;
+  background: var(--weui-BG-5);
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  border: 1rpx solid var(--weui-FG-3);
+  box-sizing: border-box;
+}
+
+.picker {
+  width: 100%;
+  height: 80rpx;
+  padding: 0 20rpx;
+  background: var(--weui-BG-5);
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  border: 1rpx solid var(--weui-FG-3);
+  display: flex;
+  align-items: center;
+  color: var(--weui-FG-0);
+  box-sizing: border-box;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 24rpx 32rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.modal-footer .action-btn {
+  flex: 1;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: var(--weui-FG-2);
+  margin-top: 20rpx;
+}

@@ -1,0 +1,5 @@
+/* pages/index/index.wxss - 使用全局WeUI样式 */
+
+.weui-card__content {
+  padding: 24rpx;
+}

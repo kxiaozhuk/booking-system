@@ -1,0 +1,47 @@
+<!-- components/room-card/room-card.wxml -->
+<view class="room-card" bindtap="handleCardTap" data-id="{{room.id}}">
+  <view class="room-header">
+    <view class="room-name">{{room.name}}</view>
+    <view class="room-status {{room.status}}">
+      {{statusText}}
+    </view>
+  </view>
+  
+  <view class="room-info">
+    <view class="room-info-left">
+      <view class="info-item">
+        <text class="label">游戏类型：</text>
+        <text class="value">{{room.gameType}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">可容纳：</text>
+        <text class="value">{{room.capacity}}人</text>
+      </view>
+      <view class="info-item">
+        <text class="label">价格：</text>
+        <text class="price">¥{{room.hourlyPrice}}/小时</text>
+      </view>
+    </view>
+    
+    <view class="room-image-section">
+      <view class="room-image-container">
+        <image 
+          src="{{room.image || '/images/room-placeholder.png'}}" 
+          mode="aspectFill" 
+          class="room-image"
+          bindtap="previewImage"
+          catchtap="true"
+        />
+      </view>
+      <view class="admin-edit-btn" wx:if="{{showAdmin}}" bindtap="editImage" catchtap="true">
+        <text class="edit-icon">📷</text>
+        <text>编辑图片</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="room-equipment">
+    <text class="equipment-label">设备：</text>
+    <text class="equipment-text">{{room.equipment}}</text>
+  </view>
+</view>

@@ -1,0 +1,75 @@
+<!-- pages/payment/payment.wxml -->
+<view class="page">
+  <!-- 金额展示 -->
+  <view class="amount-section">
+    <text class="amount-label">应付金额</text>
+    <text class="amount-value">¥{{amountText}}</text>
+    <text class="order-no">订单号：{{orderNo}}</text>
+  </view>
+
+  <!-- 订单摘要 -->
+  <view class="summary-card" wx:if="{{orderSummary}}">
+    <view class="summary-row">
+      <text class="s-label">店铺</text>
+      <text class="s-value">{{orderSummary.storeName}}</text>
+    </view>
+    <view class="summary-row">
+      <text class="s-label">房间</text>
+      <text class="s-value">{{orderSummary.roomName}}</text>
+    </view>
+    <view class="summary-row">
+      <text class="s-label">时间</text>
+      <text class="s-value">{{orderSummary.bookingDate}} {{orderSummary.startTime}}-{{orderSummary.endTime}}</text>
+    </view>
+    <view class="summary-row">
+      <text class="s-label">时长</text>
+      <text class="s-value">{{orderSummary.duration}}小时 · {{orderSummary.userCount}}人</text>
+    </view>
+  </view>
+
+  <!-- 支付方式 -->
+  <view class="method-section">
+    <view class="section-title">选择支付方式</view>
+    <view class="method-card {{selectedPayment === 'wechat' ? 'selected' : ''}}" bindtap="selectPayment" data-method="wechat">
+      <view class="pay-icon wechat">W</view>
+      <text class="method-name">微信支付</text>
+      <view class="method-radio {{selectedPayment === 'wechat' ? 'checked' : ''}}"></view>
+    </view>
+    <view class="method-card {{selectedPayment === 'alipay' ? 'selected' : ''}}" bindtap="selectPayment" data-method="alipay">
+      <view class="pay-icon alipay">支</view>
+      <text class="method-name">支付宝</text>
+      <view class="method-radio {{selectedPayment === 'alipay' ? 'checked' : ''}}"></view>
+    </view>
+  </view>
+
+  <!-- 倒计时 -->
+  <view class="countdown-bar">
+    <text class="countdown-text">⏱ 支付剩余 {{countdownText}}</text>
+  </view>
+
+  <!-- 底部支付栏 -->
+  <view class="bottom-bar">
+    <button class="btn-cancel" bindtap="cancelPayment">取消</button>
+    <button class="btn-pay" bindtap="proceedToPay" disabled="{{paying}}">
+      {{paying ? '支付中...' : '立即支付 ¥' + amountText}}
+    </button>
+  </view>
+
+  <!-- 支付密码弹窗 -->
+  <view class="modal-mask" wx:if="{{showPassword}}" bindtap="cancelPassword">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">输入支付密码</text>
+        <view class="modal-close" bindtap="cancelPassword">✕</view>
+      </view>
+      <view class="modal-body">
+        <text class="modal-desc">请输入6位数字支付密码</text>
+        <input class="pwd-input" type="number" password maxlength="6" placeholder="测试密码：123456" bindinput="onPasswordInput" value="{{password}}" focus />
+      </view>
+      <view class="modal-footer">
+        <button class="action-btn default" bindtap="cancelPassword">取消</button>
+        <button class="action-btn primary" bindtap="confirmPassword">确认支付</button>
+      </view>
+    </view>
+  </view>
+</view>

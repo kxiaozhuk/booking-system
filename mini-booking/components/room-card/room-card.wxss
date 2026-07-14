@@ -1,0 +1,138 @@
+/* components/room-card/room-card.wxss */
+.room-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 0;
+  margin: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.room-header {
+  background: linear-gradient(135deg, var(--weui-BRAND) 0%, var(--weui-BLUE) 100%);
+  padding: 24rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.room-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: white;
+}
+
+.room-status {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10rpx);
+  color: white;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.room-status.available {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.room-status.occupied {
+  background: rgba(255, 193, 7, 0.35);
+}
+
+.room-status.maintenance {
+  background: rgba(244, 67, 54, 0.35);
+}
+
+.room-status.unavailable {
+  background: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.room-info {
+  padding: 24rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.room-info-left {
+  flex: 1;
+  padding-right: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+  font-size: 28rpx;
+}
+
+.info-item .label {
+  color: #999;
+  margin-right: 8rpx;
+}
+
+.info-item .value {
+  color: #333;
+}
+
+.info-item .price {
+  color: #ff6b6b;
+  font-weight: 600;
+}
+
+.room-image-section {
+  width: 160rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.room-image-container {
+  width: 160rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.room-image {
+  width: 100%;
+  height: 100%;
+}
+
+.admin-edit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8rpx;
+  padding: 4rpx 12rpx;
+  background: #f0f0f0;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+  color: #666;
+}
+
+.edit-icon {
+  margin-right: 4rpx;
+  font-size: 20rpx;
+}
+
+.room-equipment {
+  display: flex;
+  font-size: 26rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.equipment-label {
+  color: #999;
+  margin-right: 8rpx;
+}
+
+.equipment-text {
+  color: #666;
+  flex: 1;
+}

@@ -1,0 +1,55 @@
+<!-- pages/orders/orders.wxml -->
+<view class="page">
+  <!-- 订单状态筛选 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">全部</view>
+    <view class="tab-item {{currentTab === 'PENDING_PAYMENT' ? 'active' : ''}}" bindtap="switchTab" data-tab="PENDING_PAYMENT">待付款</view>
+    <view class="tab-item {{currentTab === 'PAID' ? 'active' : ''}}" bindtap="switchTab" data-tab="PAID">已付款</view>
+    <view class="tab-item {{currentTab === 'COMPLETED' ? 'active' : ''}}" bindtap="switchTab" data-tab="COMPLETED">已完成</view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <view class="order-card" wx:for="{{filteredOrders}}" wx:key="id" bindtap="viewDetail" data-id="{{item.id}}">
+      <view class="card-header">
+        <text class="order-no">{{item.orderNumber}}</text>
+        <view class="status-tag {{item.status}}">{{item.statusText}}</view>
+      </view>
+      <view class="card-body">
+        <view class="card-row">
+          <text class="label">店铺</text>
+          <text class="value">{{item.storeName}}</text>
+        </view>
+        <view class="card-row">
+          <text class="label">房间</text>
+          <text class="value">{{item.roomName}}</text>
+        </view>
+        <view class="card-row">
+          <text class="label">时间</text>
+          <text class="value">{{item.displayTime}}</text>
+        </view>
+      </view>
+      <view class="card-footer">
+        <text class="price">{{item.displayAmount}}</text>
+        <text class="duration">{{item.duration || item.hours}}小时</text>
+      </view>
+      <view class="card-actions" catchtap="stopPropagation">
+        <button wx:if="{{item.status === 'PENDING_PAYMENT'}}"
+                class="action-btn primary" bindtap="payOrder" data-order="{{item}}">立即支付</button>
+        <button wx:if="{{item.status === 'PENDING_PAYMENT'}}"
+                class="action-btn danger" bindtap="cancelOrder" data-id="{{item.id}}">取消</button>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && filteredOrders.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无订单</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="weui-loadmore" wx:if="{{loading}}">
+      <view class="weui-loadmore__tips">加载中...</view>
+    </view>
+  </view>
+</view>

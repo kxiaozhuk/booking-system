@@ -1,0 +1,74 @@
+<!-- pages/admin/order-manage/order-manage.wxml -->
+<view class="page">
+  <!-- 标签筛选 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">全部</view>
+    <view class="tab-item {{currentTab === 'refund' ? 'active' : ''}}" bindtap="switchTab" data-tab="refund">退款处理</view>
+    <view class="tab-item {{currentTab === 'checkin' ? 'active' : ''}}" bindtap="switchTab" data-tab="checkin">核销管理</view>
+  </view>
+
+  <!-- 退款申请 -->
+  <view class="orders-list" wx:if="{{currentTab === 'refund'}}">
+    <view class="order-card" wx:for="{{refundOrders}}" wx:key="id">
+      <view class="order-header">
+        <text class="order-number">{{item.orderNo}}</text>
+        <view class="order-status">{{item.statusText}}</view>
+      </view>
+      <view class="order-content">
+        <view class="price-info">
+          <text class="price">{{item.displayAmount}}</text>
+        </view>
+      </view>
+      <view class="order-actions">
+        <button class="weui-btn weui-btn_primary weui-btn__mini" bindtap="approveRefund" data-id="{{item.id}}">同意退款</button>
+        <button class="weui-btn weui-btn_warn weui-btn__mini" bindtap="completeOrder" data-id="{{item.id}}">拒绝</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 核销管理 -->
+  <view class="orders-list" wx:if="{{currentTab === 'checkin'}}">
+    <view class="order-card" wx:for="{{checkinOrders}}" wx:key="id">
+      <view class="order-header">
+        <text class="order-number">{{item.orderNo}}</text>
+        <view class="order-status">{{item.statusText}}</view>
+      </view>
+      <view class="order-content">
+        <view class="price-info">
+          <text class="price">{{item.displayAmount}}</text>
+        </view>
+      </view>
+      <view class="order-actions">
+        <button class="weui-btn weui-btn_primary weui-btn__mini" bindtap="confirmCheckin" data-id="{{item.id}}">确认核销</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 全部订单 -->
+  <view class="orders-list" wx:if="{{currentTab === 'all'}}">
+    <view class="order-card" wx:for="{{allOrders}}" wx:key="id">
+      <view class="order-header">
+        <text class="order-number">{{item.orderNo}}</text>
+        <view class="order-status">{{item.statusText}}</view>
+      </view>
+      <view class="order-content">
+        <view class="price-info">
+          <text class="price">{{item.displayAmount}}</text>
+        </view>
+      </view>
+      <view class="order-actions">
+        <button class="weui-btn weui-btn_primary weui-btn__mini" bindtap="completeOrder" data-id="{{item.id}}">完成</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && currentTab === 'refund' && refundOrders.length === 0 || currentTab === 'checkin' && checkinOrders.length === 0}}">
+    <text>暂无数据</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="weui-loadmore" wx:if="{{loading}}">
+    <view class="weui-loadmore__tips">加载中...</view>
+  </view>
+</view>
