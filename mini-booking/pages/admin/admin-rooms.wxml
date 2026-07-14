@@ -1,6 +1,6 @@
 <!-- pages/admin/admin-rooms.wxml -->
 <view class="page">
-  <!-- 店铺筛选 + 新增按钮 -->
+  <!-- 店铺筛选 -->
   <view class="header-bar">
     <picker class="store-picker-wrap" bindchange="onStoreChange" value="{{storeIndex}}" range="{{storeOptions}}" range-key="name">
       <view class="store-picker">
@@ -9,16 +9,12 @@
         <text class="picker-arrow">▼</text>
       </view>
     </picker>
-    <view class="add-btn" bindtap="addRoom">
-      <text class="add-icon">+</text>
-    </view>
   </view>
 
   <!-- 房间列表 -->
   <view class="room-list">
     <view class="room-card" wx:for="{{rooms}}" wx:key="id">
       <view class="room-header">
-        <!-- 房间图片 -->
         <view class="room-image-container">
           <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" class="room-image" bindtap="previewRoomImage" data-src="{{item.image}}" />
           <view wx:else class="room-image-placeholder">
@@ -31,6 +27,11 @@
           <view class="room-status {{item.status}}">
             {{getStatusText(item.status)}}
           </view>
+        </view>
+
+        <view class="room-actions">
+          <view class="icon-btn edit" bindtap="editRoom" data-id="{{item.id}}">✎</view>
+          <view class="icon-btn delete" bindtap="deleteRoom" data-id="{{item.id}}">🗑</view>
         </view>
       </view>
 
@@ -86,11 +87,6 @@
         <text class="description-text">{{item.description}}</text>
       </view>
 
-      <!-- 房间卡片底部操作按钮 -->
-      <view class="room-footer-actions">
-        <button class="weui-btn weui-btn_primary weui-btn__mini" bindtap="editRoom" data-id="{{item.id}}">编辑</button>
-        <button class="weui-btn weui-btn_warn weui-btn__mini" bindtap="deleteRoom" data-id="{{item.id}}">删除</button>
-      </view>
     </view>
   </view>
 
@@ -99,6 +95,11 @@
     <text class="empty-icon">🏠</text>
     <text class="empty-text">暂无房间信息</text>
     <button class="weui-btn weui-btn_primary" bindtap="addRoom">添加第一个房间</button>
+  </view>
+
+  <!-- 悬浮新增按钮 -->
+  <view class="fab" bindtap="addRoom">
+    <text class="fab-icon">+</text>
   </view>
 </view>
 

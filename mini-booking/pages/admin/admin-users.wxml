@@ -2,9 +2,11 @@
 <view class="page">
   <!-- 搜索栏 -->
   <view class="search-bar">
+    <text class="search-icon">🔍</text>
     <input class="search-input" placeholder="搜索姓名或手机号" value="{{searchKeyword}}" bindinput="onSearchInput" />
+    <view class="search-clear" wx:if="{{searchKeyword}}" bindtap="onSearchClear">✕</view>
   </view>
-  
+
   <!-- 统计概览 -->
   <view class="stats-row">
     <view class="stat-item {{currentTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">
@@ -35,8 +37,8 @@
           <text class="user-phone">{{item.phone}}</text>
         </view>
         <view class="role-badge {{getRoleClass(item.role)}}">{{getRoleText(item.role)}}</view>
-        <view class="weui-icon-pencil" bindtap="editUser" data-id="{{item.id}}"></view>
-        <view wx:if="{{item.role !== 'TENANT_ADMIN'}}" class="weui-icon-delete weui-btn_warn" bindtap="deleteUser" data-id="{{item.id}}">
+        <view class="weui-icon-info" bindtap="editUser" data-id="{{item.id}}"></view>
+        <view wx:if="{{item.role !== 'TENANT_ADMIN'}}" class="weui-icon-delete weui-icon-warn" bindtap="deleteUser" data-id="{{item.id}}">
         </view>
       </view>
 

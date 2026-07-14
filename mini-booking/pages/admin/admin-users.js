@@ -144,6 +144,10 @@ Page({
     this.setData({ searchKeyword: e.detail.value }, () => this.applyFilter())
   },
 
+  onSearchClear() {
+    this.setData({ searchKeyword: '' }, () => this.applyFilter())
+  },
+
   searchUsers() {
     this.applyFilter()
   },

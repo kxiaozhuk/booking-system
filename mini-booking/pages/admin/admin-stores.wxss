@@ -108,30 +108,40 @@
   font-weight: 600;
 }
 
-/* 店铺操作按钮 */
-.store-footer-actions {
+/* 店铺头部操作图标 */
+.store-actions {
   display: flex;
-  gap: 12rpx;
-  margin-top: 24rpx;
-  padding-top: 24rpx;
-  border-top: 1rpx solid var(--weui-FG-3);
-  width: 100%;
+  gap: 8rpx;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.icon-btn {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
   flex-shrink: 0;
 }
 
-.store-footer-actions .weui-btn {
-  flex: 1;
-  margin: 0;
-  height: 64rpx;
-  line-height: 64rpx;
-  font-size: 24rpx;
-  padding: 0;
-  min-width: 0;
+.icon-btn.edit {
+  background: var(--weui-BG-5);
+  color: var(--weui-FG-0);
+  font-size: 28rpx;
 }
 
-.store-footer-actions .weui-btn__mini {
-  padding: 0;
-  font-size: 24rpx;
+.icon-btn.gallery {
+  background: rgba(7, 193, 96, 0.1);
+  color: var(--weui-BRAND);
+  font-size: 28rpx;
+}
+
+.icon-btn .delete {
+  color: #fff;
+  font-size: 28rpx;
 }
 
 /* 空状态按钮 */

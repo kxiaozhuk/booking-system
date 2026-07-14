@@ -34,19 +34,44 @@
 
 /* 搜索栏 */
 .search-bar {
-  margin: 0 20rpx 20rpx;
+  display: flex;
+  align-items: center;
+  margin: 20rpx 20rpx 20rpx;
+  background: var(--weui-BG-2);
+  border-radius: 12rpx;
+  padding: 0 16rpx;
+  border: 1rpx solid var(--weui-FG-3);
+}
+
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
 }
 
 .search-input {
-  width: 100%;
+  flex: 1;
   height: 72rpx;
-  padding: 0 24rpx;
-  background: var(--weui-BG-2);
-  border-radius: 12rpx;
+  padding: 0;
+  background: transparent;
   font-size: 28rpx;
   color: var(--weui-FG-0);
-  border: 1rpx solid var(--weui-FG-3);
-  box-sizing: border-box;
+  border: none;
+  min-width: 0;
+}
+
+.search-clear {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: var(--weui-FG-3);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  flex-shrink: 0;
+  margin-left: 8rpx;
 }
 
 /* 用户列表 */
