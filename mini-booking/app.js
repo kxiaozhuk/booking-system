@@ -1,5 +1,6 @@
 // app.js
 const api = require('./utils/api')
+const orderStorage = require('./utils/order-storage')
 
 App({
   globalData: {
@@ -12,11 +13,8 @@ App({
     storesCache: null,
     roomsCache: {},
 
-    // 订单列表
+    // 订单列表（内存数据，API 优先，本地 Storage 做备份）
     orders: [],
-
-    // 订单ID计数器
-    nextOrderId: 1,
 
     // 待确认订单数据（booking → booking-confirm 传递）
     pendingOrder: null,
@@ -25,6 +23,8 @@ App({
   onLaunch() {
     // 检查登录状态
     this.checkLoginStatus()
+    // 从本地持久化恢复订单数据
+    this.restoreOrders()
   },
 
   checkLoginStatus() {
@@ -40,6 +40,19 @@ App({
     }
   },
 
+  // 从 Storage 恢复订单数据
+  restoreOrders() {
+    const localOrders = orderStorage.getLocalOrders()
+    if (localOrders.length > 0) {
+      this.globalData.orders = localOrders
+    }
+  },
+
+  // 同步订单到本地持久化
+  syncOrders() {
+    orderStorage.saveLocalOrders(this.globalData.orders)
+  },
+
   // 登录方法
   login(userInfo, token) {
     this.globalData.currentUser = userInfo
@@ -47,6 +60,8 @@ App({
     this.globalData.token = token
     wx.setStorageSync('token', token)
     wx.setStorageSync('currentUser', userInfo)
+    // 登录后尝试从后端同步订单
+    this.syncOrdersFromServer()
   },
 
   // 退出登录
@@ -56,8 +71,28 @@ App({
     this.globalData.token = null
     this.globalData.storesCache = null
     this.globalData.roomsCache = {}
+    this.globalData.orders = []
     wx.removeStorageSync('token')
     wx.removeStorageSync('currentUser')
+    // 退出时不清除订单 Storage，用户重新登录后可以同步
+  },
+
+  // 从服务器同步订单数据
+  syncOrdersFromServer(params = {}) {
+    if (!this.globalData.token) return Promise.resolve([])
+    return api.orders.list(params).then(remoteOrders => {
+      const orders = Array.isArray(remoteOrders) ? remoteOrders : []
+      this.globalData.orders = orderStorage.mergeOrders(orders)
+      orderStorage.clearSyncPending()
+      return this.globalData.orders
+    }).catch(() => {
+      // API 失败时，从本地 Storage 恢复
+      const localOrders = orderStorage.getLocalOrders()
+      if (localOrders.length > 0) {
+        this.globalData.orders = localOrders
+      }
+      return this.globalData.orders
+    })
   },
 
   // 检查管理员权限

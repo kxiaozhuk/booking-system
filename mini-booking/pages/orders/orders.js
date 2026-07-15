@@ -26,8 +26,10 @@ Page({
         title: '请先登录',
         content: '登录后查看订单',
         success: (res) => {
-          if (res.confirm) wx.navigateTo({ url: '/pages/login/login' })
-          else wx.switchTab({ url: '/pages/index/index' })
+          if (res.confirm) {
+            wx.setStorageSync('loginRedirect', '/pages/orders/orders')
+            wx.navigateTo({ url: '/pages/login/login' })
+          } else wx.switchTab({ url: '/pages/index/index' })
         }
       })
       return
@@ -42,26 +44,55 @@ Page({
   loadOrders() {
     this.setData({ loading: true, empty: false })
 
-    // 优先从本地读取订单
-    const localOrders = app.globalData.orders || []
-    if (localOrders.length > 0) {
-      const orderList = [...localOrders].sort((a, b) => {
-        return (b.createTime ? new Date(b.createTime).getTime() : 0) -
-               (a.createTime ? new Date(a.createTime).getTime() : 0)
-      })
-      const enrichedOrders = orderList.map(o => ({
+    const currentUser = app.globalData.currentUser
+    const params = {}
+    if (currentUser) {
+      params.userId = currentUser.id
+    }
+
+    // 优先从 API 加载
+    api.orders.list(params).then(remoteOrders => {
+      const orders = Array.isArray(remoteOrders) ? remoteOrders : []
+      if (orders.length > 0) {
+        // 后端返回的数组按时间倒序
+        orders.sort((a, b) => {
+          const timeA = a.createdAt ? new Date(a.createdAt).getTime() : (a.createTime ? new Date(a.createTime).getTime() : 0)
+          const timeB = b.createdAt ? new Date(b.createdAt).getTime() : (b.createTime ? new Date(b.createTime).getTime() : 0)
+          return timeB - timeA
+        })
+      }
+      const enrichedOrders = orders.map(o => ({
         ...o,
         statusText: getOrderStatusText(o.status),
         displayTime: formatTimeDisplay(o.startTime, o.endTime),
         displayAmount: formatAmount(o.totalPrice || o.totalAmount)
       }))
+      app.globalData.orders = enrichedOrders
+      app.syncOrders()
       const filteredOrders = this.filterOrders(enrichedOrders)
       this.setData({ orders: enrichedOrders, filteredOrders, empty: filteredOrders.length === 0, loading: false })
-      return
-    }
+    }).catch(() => {
+      // API 失败时，从本地 Storage 读取作为降级
+      const localOrders = app.globalData.orders || []
+      if (localOrders.length > 0) {
+        const orderList = [...localOrders].sort((a, b) => {
+          return (b.createTime ? new Date(b.createTime).getTime() : 0) -
+                 (a.createTime ? new Date(a.createTime).getTime() : 0)
+        })
+        const enrichedOrders = orderList.map(o => ({
+          ...o,
+          statusText: getOrderStatusText(o.status),
+          displayTime: formatTimeDisplay(o.startTime, o.endTime),
+          displayAmount: formatAmount(o.totalPrice || o.totalAmount)
+        }))
+        const filteredOrders = this.filterOrders(enrichedOrders)
+        this.setData({ orders: enrichedOrders, filteredOrders, empty: filteredOrders.length === 0, loading: false })
+        return
+      }
 
-    // 无本地订单时直接显示空状态，不调 API（避免失败 toast 影响体验）
-    this.setData({ orders: [], filteredOrders: [], empty: true, loading: false })
+      // 无本地订单时显示空状态
+      this.setData({ orders: [], filteredOrders: [], empty: true, loading: false })
+    })
   },
 
   filterOrders(orders) {
@@ -93,8 +124,25 @@ Page({
         if (res.confirm) {
           api.orders.updateStatus(orderId, 'CANCELLED').then(() => {
             wx.showToast({ title: '已取消', icon: 'success' })
+            // 同步更新本地状态
+            const order = app.globalData.orders.find(o => o.id === orderId)
+            if (order) {
+              order.status = 'CANCELLED'
+              order.cancelTime = new Date().toISOString()
+            }
+            app.syncOrders()
             this.loadOrders()
-          }).catch(() => wx.showToast({ title: '取消失败', icon: 'none' }))
+          }).catch(() => {
+            // API 失败，本地更新
+            const order = app.globalData.orders.find(o => o.id === orderId)
+            if (order) {
+              order.status = 'CANCELLED'
+              order.cancelTime = new Date().toISOString()
+            }
+            app.syncOrders()
+            wx.showToast({ title: '已取消（本地）', icon: 'none' })
+            this.loadOrders()
+          })
         }
       }
     })
@@ -107,5 +155,9 @@ Page({
 
   onShareAppMessage() {
     return { title: '我的订单', path: '/pages/orders/orders' }
+  },
+
+  goToHome() {
+    wx.switchTab({ url: '/pages/index/index' })
   }
 })

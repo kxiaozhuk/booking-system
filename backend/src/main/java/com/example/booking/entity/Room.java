@@ -2,6 +2,7 @@ package com.example.booking.entity;
 
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -29,5 +30,6 @@ public class Room {
     private String remark;
     private String description;
     private String equipment;
+    @JsonProperty("image")
     private String roomImage;
 }

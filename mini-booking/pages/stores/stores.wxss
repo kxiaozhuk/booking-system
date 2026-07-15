@@ -1,8 +1,4 @@
-/* pages/stores/stores.wxss - 使用全局WeUI样式 */
+/* pages/stores/stores.wxss */
 
 /* 空状态样式 */
-.empty-emoji {
-  font-size: 96rpx;
-}
-
-/* 其他样式已提取到app.wxss */
+.empty-emoji { font-size: 96rpx; }

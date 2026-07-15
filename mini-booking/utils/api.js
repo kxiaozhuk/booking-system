@@ -1,8 +1,6 @@
 // utils/api.js - API请求封装
 const config = require('./config');
 
-const app = getApp();
-
 /**
  * 封装的请求方法
  * @param {string} url - 请求路径（相对路径，如 /api/stores）
@@ -51,9 +49,16 @@ const request = (url, options = {}) => {
         if (res.statusCode === 200) {
           resolve(res.data);
         } else if (res.statusCode === 401) {
-          // Token过期或无效，清除登录状态
+          // Token过期或无效，清除登录状态，保存当前页面路径
           wx.removeStorageSync('token');
           wx.removeStorageSync('currentUser');
+          // 保存当前页面路径，登录后可返回
+          const pages = getCurrentPages();
+          if (pages.length > 0) {
+            const currentPage = pages[pages.length - 1];
+            const fullPath = '/' + currentPage.route + (currentPage.options ? '?' + Object.keys(currentPage.options).map(k => k + '=' + currentPage.options[k]).join('&') : '');
+            wx.setStorageSync('loginRedirect', fullPath);
+          }
           wx.showToast({ title: '登录已过期，请重新登录', icon: 'none' });
           setTimeout(() => {
             wx.redirectTo({ url: '/pages/login/login' });
@@ -187,8 +192,16 @@ const api = {
       const queryParts = [];
       if (params.storeId) queryParts.push(`storeId=${params.storeId}`);
       if (params.status) queryParts.push(`status=${params.status}`);
+      if (params.roomId) queryParts.push(`roomId=${params.roomId}`);
+      if (params.bookingDate) queryParts.push(`bookingDate=${params.bookingDate}`);
+      if (params.userId) queryParts.push(`userId=${params.userId}`);
       const query = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
       return request(`/api/orders${query}`);
+    },
+
+    // 查询指定房间在指定日期的时间段占用情况
+    bookSlots: (roomId, bookingDate) => {
+      return request(`/api/orders/slots?roomId=${roomId}&bookingDate=${bookingDate}`);
     },
 
     detail: (id) => request(`/api/orders/${id}`),
@@ -210,9 +223,9 @@ const api = {
       data: { orderId, payMethod },
     }),
 
-    confirm: (orderId, payMethod, password) => request('/api/pay/confirm', {
+    confirm: (orderId, payMethod) => request('/api/pay/confirm', {
       method: 'POST',
-      data: { orderId, payMethod, password },
+      data: { orderId, payMethod },
     }),
 
     notify: (orderId, payMethod) => request('/api/pay/notify', {
@@ -233,9 +246,27 @@ const api = {
 
   // ========== 用户相关 ==========
   users: {
-    list: () => request('/api/users'),
+    list: (phone) => {
+      let url = '/api/users'
+      if (phone) url += `?phone=${phone}`
+      return request(url)
+    },
 
     detail: (id) => request(`/api/users/${id}`),
+
+    create: (userData) => request('/api/users', {
+      method: 'POST',
+      data: userData,
+    }),
+
+    update: (id, userData) => request(`/api/users/${id}`, {
+      method: 'PUT',
+      data: userData,
+    }),
+
+    delete: (id) => request(`/api/users/${id}`, {
+      method: 'DELETE',
+    }),
   },
 
   // ========== 缓存管理 ==========

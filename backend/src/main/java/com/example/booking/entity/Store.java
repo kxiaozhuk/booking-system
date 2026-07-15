@@ -26,4 +26,5 @@ public class Store {
     private String remark;
     private String description;
     private String albumDir;
+    private String image;
 }

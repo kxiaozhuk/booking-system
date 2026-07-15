@@ -14,8 +14,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+import java.util.stream.Collectors;
 import java.util.Collection;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/orders")
@@ -34,7 +38,10 @@ public class BookingOrderController {
 
     @GetMapping
     public List<BookingOrder> list(@RequestParam(required = false) Long storeId,
-                                   @RequestParam(required = false) Long userId) {
+                                   @RequestParam(required = false) Long userId,
+                                   @RequestParam(required = false) Long roomId,
+                                   @RequestParam(required = false) String status,
+                                   @RequestParam(required = false) String bookingDate) {
         QueryWrapper<BookingOrder> qw = new QueryWrapper<>();
 
         // 非管理员用户只能看自己的订单
@@ -50,9 +57,56 @@ public class BookingOrderController {
         if (storeId != null) {
             qw.eq("store_id", storeId);
         }
+        if (roomId != null) {
+            qw.eq("room_id", roomId);
+        }
+        if (status != null && !status.isEmpty()) {
+            qw.eq("status", status);
+        }
+        if (bookingDate != null && !bookingDate.isEmpty()) {
+            LocalDate date = LocalDate.parse(bookingDate);
+            qw.ge("start_time", date.atStartOfDay());
+            qw.lt("start_time", date.plusDays(1).atStartOfDay());
+        }
 
         qw.orderByDesc("created_at");
         return orderMapper.selectList(qw);
+    }
+
+    // 查询指定房间在指定日期已被预订的时间段
+    @GetMapping("/slots")
+    public List<Map<String, Object>> bookSlots(@RequestParam Long roomId,
+                                                @RequestParam String bookingDate) {
+        LocalDate date = LocalDate.parse(bookingDate);
+
+        // 冲突状态：不可用的状态
+        List<String> blocking = Arrays.asList("PENDING_PAYMENT", "PENDING_CONFIRM", "PAID", "CONFIRMED", "IN_USE", "PENDING_REFUND");
+
+        QueryWrapper<BookingOrder> qw = new QueryWrapper<>();
+        qw.eq("room_id", roomId)
+          .in("status", blocking)
+          .ge("start_time", date.atStartOfDay())
+          .lt("start_time", date.plusDays(1).atStartOfDay());
+
+        List<BookingOrder> bookedOrders = orderMapper.selectList(qw);
+
+        // 返回每个被占用的小时
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (BookingOrder order : bookedOrders) {
+            LocalDateTime start = order.getStartTime();
+            LocalDateTime end = order.getEndTime();
+            LocalDateTime current = start.withMinute(0).withSecond(0).withNano(0);
+            while (current.isBefore(end)) {
+                Map<String, Object> slot = new HashMap<>();
+                slot.put("hour", current.getHour());
+                slot.put("startTime", current.format(DateTimeFormatter.ofPattern("HH:mm")));
+                slot.put("orderId", order.getId());
+                result.add(slot);
+                current = current.plusHours(1);
+            }
+        }
+
+        return result;
     }
 
     @GetMapping("/{id}")

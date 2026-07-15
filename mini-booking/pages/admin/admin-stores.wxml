@@ -62,11 +62,14 @@
   </view>
 
   <!-- 空状态 -->
-  <view class="empty-state" wx:if="{{stores.length === 0}}">
-    <text class="empty-icon">🏪</text>
-    <text class="empty-text">暂无店铺信息</text>
-    <button class="weui-btn weui-btn_primary" bindtap="addStore">添加第一个店铺</button>
-  </view>
+  <empty-state
+    wx:if="{{stores.length === 0}}"
+    icon="🏪"
+    title="暂无店铺信息"
+    description="点击下方按钮添加第一个店铺"
+    actionText="添加店铺"
+    bind:action="addStore"
+  />
 
   <!-- 悬浮新增按钮 -->
   <view class="fab" bindtap="addStore">

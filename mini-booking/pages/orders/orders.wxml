@@ -42,10 +42,14 @@
     </view>
 
     <!-- 空状态 -->
-    <view class="empty-state" wx:if="{{!loading && filteredOrders.length === 0}}">
-      <text class="empty-icon">📋</text>
-      <text class="empty-text">暂无订单</text>
-    </view>
+    <empty-state
+      wx:if="{{!loading && filteredOrders.length === 0}}"
+      icon="📋"
+      title="暂无订单"
+      description="快去预订你喜欢的游戏房间吧"
+      actionText="去首页看看"
+      bind:action="goToHome"
+    />
 
     <!-- 加载中 -->
     <view class="weui-loadmore" wx:if="{{loading}}">

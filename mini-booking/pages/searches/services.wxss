@@ -1,17 +1,6 @@
-/* pages/searches/services.wxss - 使用全局WeUI样式 */
-
-/* 搜索栏样式 */
-
-.weui-icon-search {
-  margin-right: 16rpx;
-  color: var(--weui-FG-2);
-}
+/* pages/searches/services.wxss */
 
 /* 搜索选项 */
-.weui-cells_after-title {
-  margin-top: 0;
-}
-
 .weui-flex {
   display: flex;
   padding: 8rpx;
@@ -36,7 +25,7 @@
   box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.1);
 }
 
-/* 面板样式 */
+/* 面板覆盖 */
 .weui-panel {
   background-color: var(--weui-BG-2);
   margin-top: 24rpx;
@@ -65,6 +54,17 @@
   flex-shrink: 0;
 }
 
+.store-image {
+  width: 120rpx;
+  height: 120rpx;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
 /* 房间特殊样式 */
 .room-footer {
   flex-direction: column;
@@ -84,7 +84,7 @@
   flex: 1;
 }
 
-/* 加载更多样式 */
+/* 加载更多 */
 .weui-loadmore {
   width: 65%;
   margin: 3em auto;
@@ -106,59 +106,3 @@
   position: relative;
   top: -0.9em;
 }
-
-/* 店铺卡片样式 */
-
-.store-image {
-  width: 120rpx;
-  height: 120rpx;
-}
-
-.detail-item {
-  display: flex;
-  align-items: center;
-  gap: 8rpx;
-}
-
-.detail-icon {
-  color: var(--weui-FG-2);
-  font-size: 24rpx;
-  flex-shrink: 0;
-}
-
-.detail-text {
-  font-size: 24rpx;
-  color: var(--weui-FG-1);
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.price-info {
-  display: flex;
-  align-items: baseline;
-  color: var(--weui-RED);
-  flex-shrink: 0;
-}
-
-.price-label {
-  font-size: 24rpx;
-}
-
-.price-value {
-  font-size: 36rpx;
-  font-weight: 600;
-}
-
-.price-unit {
-  font-size: 20rpx;
-  color: var(--weui-FG-2);
-}
-
-.room-count {
-  font-size: 22rpx;
-  color: var(--weui-FG-2);
-}
-
-/* 其他店铺和通用样式已提取到app.wxss */

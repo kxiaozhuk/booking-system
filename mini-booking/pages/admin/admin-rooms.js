@@ -97,7 +97,7 @@ Page({
         storeId: storeId,
         name: '', gameType: '', capacity: 4,
         hourlyPrice: 50, equipment: '', description: '',
-        status: 1, availableTimes: ''
+        status: 1, availableStart: '00:00:00', availableEnd: '23:59:59'
       },
       statusIndex: 0
     })
@@ -207,14 +207,14 @@ Page({
       sizeType: ['compressed'],
       sourceType: ['album', 'camera'],
       success: (res) => {
-        this.setData({ 'formData.roomImage': res.tempFilePaths[0] })
+        this.setData({ 'formData.image': res.tempFilePaths[0] })
         wx.showToast({ title: '图片已选择', icon: 'success' })
       }
     })
   },
 
   removeImage() {
-    this.setData({ 'formData.roomImage': null })
+    this.setData({ 'formData.image': null })
   },
 
   getStatusText(status) {
@@ -230,14 +230,14 @@ Page({
   },
 
   previewFormImage() {
-    const img = this.data.formData.roomImage
+    const img = this.data.formData.image
     if (img) {
       wx.previewImage({ current: img, urls: [img] })
     }
   },
 
   showImageInfo() {
-    const img = this.data.formData.roomImage
+    const img = this.data.formData.image
     wx.showModal({
       title: '图片信息',
       content: img || '暂无图片',

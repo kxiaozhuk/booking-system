@@ -64,9 +64,22 @@ Page({
       })
       if (countdown <= 0) {
         clearInterval(this._paymentTimer)
-        this.setData({ paying: true })
-        wx.showToast({ title: '支付超时', icon: 'none' })
-        setTimeout(() => wx.navigateBack(), 1500)
+        this._paymentTimer = null
+        this.setData({ paying: true, countdown: 0, countdownText: '0:00' })
+        // 超时弹窗
+        wx.showModal({
+          title: '支付超时',
+          content: '订单已超时，可返回订单列表重新支付',
+          confirmText: '返回订单',
+          cancelText: '关闭',
+          success: (res) => {
+            if (res.confirm) {
+              wx.switchTab({ url: '/pages/orders/orders' })
+            } else {
+              wx.navigateBack()
+            }
+          }
+        })
       }
     }, 1000)
   },
@@ -113,8 +126,16 @@ Page({
     this.setData({ paying: true })
     wx.showLoading({ title: '支付中...' })
 
-    // 模拟支付（更新本地订单状态）
-    setTimeout(() => {
+    const payMethod = this.data.selectedPayment
+
+    // 优先通过 API 完成支付
+    api.payment.create(this.data.orderId, payMethod).then(payResult => {
+      // 支付创建成功，确认支付
+      return api.payment.confirm(this.data.orderId, payMethod)
+    }).then(() => {
+      // 通知后端支付完成
+      return api.payment.notify(this.data.orderId, payMethod).catch(() => {})
+    }).then(() => {
       wx.hideLoading()
       this.setData({ paying: false })
 
@@ -124,12 +145,37 @@ Page({
       if (idx !== -1) {
         orders[idx].status = 'PAID'
         orders[idx].statusText = '已付款'
+        orders[idx].payTime = new Date().toISOString()
+        orders[idx].payMethod = payMethod
       }
+      app.syncOrders()
 
       if (this._paymentTimer) { clearInterval(this._paymentTimer); this._paymentTimer = null }
       wx.showToast({ title: '支付成功', icon: 'success', duration: 2000 })
       setTimeout(() => wx.switchTab({ url: '/pages/orders/orders' }), 2000)
-    }, 800)
+    }).catch(() => {
+      // API 不可用时，模拟支付（更新本地订单状态）
+      wx.hideLoading()
+      
+      setTimeout(() => {
+        this.setData({ paying: false })
+
+        // 更新全局订单状态
+        const orders = app.globalData.orders || []
+        const idx = orders.findIndex(o => o.id === this.data.orderId)
+        if (idx !== -1) {
+          orders[idx].status = 'PAID'
+          orders[idx].statusText = '已付款'
+          orders[idx].payTime = new Date().toISOString()
+          orders[idx].payMethod = payMethod
+        }
+        app.syncOrders()
+
+        if (this._paymentTimer) { clearInterval(this._paymentTimer); this._paymentTimer = null }
+        wx.showToast({ title: '支付成功（本地）', icon: 'success', duration: 2000 })
+        setTimeout(() => wx.switchTab({ url: '/pages/orders/orders' }), 2000)
+      }, 800)
+    })
   },
 
   cancelPayment() {

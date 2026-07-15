@@ -43,20 +43,41 @@ Page({
   },
 
   loadGallery(storeId) {
-    const galleryKey = `store_gallery_${storeId}`
-    const gallery = wx.getStorageSync(galleryKey) || []
-    this.setData({ gallery: gallery })
+    // 优先从后端 API 加载相册数据
+    api.stores.getAlbum(storeId).then(albumData => {
+      let gallery = []
+      if (albumData) {
+        try {
+          if (typeof albumData === 'string') {
+            if (albumData.startsWith('[')) {
+              gallery = JSON.parse(albumData)
+            } else if (albumData.length > 0) {
+              gallery = albumData.split(',').map(s => s.trim()).filter(Boolean)
+            }
+          } else if (Array.isArray(albumData)) {
+            gallery = albumData
+          }
+        } catch (e) {
+          console.error('解析相册数据失败:', e)
+        }
+      }
+      this.setData({ gallery })
+    }).catch(() => {
+      // API 失败时降级到本地存储
+      const galleryKey = `store_gallery_${storeId}`
+      const gallery = wx.getStorageSync(galleryKey) || []
+      this.setData({ gallery })
+    })
   },
 
-  saveGallery() {
-    try {
-      const galleryKey = `store_gallery_${this.data.storeId}`
-      wx.setStorageSync(galleryKey, this.data.gallery)
-      return true
-    } catch (error) {
-      console.error('保存相册失败:', error)
-      return false
-    }
+  syncGalleryToServer() {
+    const galleryKey = `store_gallery_${this.data.storeId}`
+    const albumDir = JSON.stringify(this.data.gallery)
+    // 同时更新本地存储和远端 API
+    wx.setStorageSync(galleryKey, this.data.gallery)
+    api.stores.updateAlbum(this.data.storeId, albumDir).catch(err => {
+      console.error('同步相册到服务器失败:', err)
+    })
   },
 
   addImage() {
@@ -156,7 +177,7 @@ Page({
 
           const newGallery = [...this.data.gallery, ...processedFiles]
           this.setData({ gallery: newGallery })
-          this.saveGallery()
+          this.syncGalleryToServer()
           wx.hideLoading()
           wx.showToast({ title: `成功添加${processedFiles.length}张图片`, icon: 'success' })
         } catch (error) {
@@ -215,7 +236,7 @@ Page({
           }
           const newGallery = this.data.gallery.filter((_, i) => i !== index)
           this.setData({ gallery: newGallery })
-          this.saveGallery()
+          this.syncGalleryToServer()
           wx.showToast({ title: '删除成功', icon: 'success' })
         }
       }
@@ -232,7 +253,7 @@ Page({
     const [selectedImage] = newGallery.splice(index, 1)
     newGallery.unshift(selectedImage)
     this.setData({ gallery: newGallery })
-    this.saveGallery()
+    this.syncGalleryToServer()
     wx.showToast({ title: '封面设置成功', icon: 'success' })
   },
 

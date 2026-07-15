@@ -44,14 +44,24 @@ Page({
   },
 
   loadOrderStats() {
-    const orders = app.globalData.orders || []
-    const stats = {
+    // 优先从 API 获取统计数据
+    api.orders.list({ userId: app.globalData.currentUser.id }).then(remoteOrders => {
+      const orders = Array.isArray(remoteOrders) ? remoteOrders : []
+      this.setData({ orderStats: this.calcStats(orders) })
+    }).catch(() => {
+      // API 失败时从本地计算
+      const orders = app.globalData.orders || []
+      this.setData({ orderStats: this.calcStats(orders) })
+    })
+  },
+
+  calcStats(orders) {
+    return {
       total: orders.length,
       pending: orders.filter(o => o.status === 'PENDING_PAYMENT').length,
       confirmed: orders.filter(o => o.status === 'CONFIRMED' || o.status === 'PAID').length,
       completed: orders.filter(o => o.status === 'COMPLETED').length
     }
-    this.setData({ orderStats: stats })
   },
 
   // WXML 绑定方法
@@ -126,6 +136,7 @@ Page({
         content: '登录后才能使用此功能',
         success: (res) => {
           if (res.confirm) {
+            wx.setStorageSync('loginRedirect', '/pages/profile/profile')
             wx.navigateTo({ url: '/pages/login/login' })
           }
         }

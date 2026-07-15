@@ -1,6 +1,7 @@
 {
   "navigationBarTitleText": "店铺详情",
   "usingComponents": {
-    "room-card": "/components/room-card/room-card"
+    "room-card": "/components/room-card/room-card",
+    "empty-state": "/components/empty-state/empty-state"
   }
 }

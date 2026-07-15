@@ -1,6 +1,6 @@
-/* pages/admin/store-gallery/store-gallery.wxss - 使用全局WeUI样式 */
+/* pages/admin/store-gallery/store-gallery.wxss */
 
-/* 店铺图库页面特有样式 */
+/* 页面头部覆盖 */
 .page-header {
   background: linear-gradient(135deg, var(--weui-BLUE) 0%, var(--weui-INDIGO) 100%);
 }
@@ -12,8 +12,6 @@
   border-radius: 24rpx;
   font-size: 26rpx;
 }
-
-/* 其他管理页面样式已提取到app.wxss */
 
 /* 店铺信息卡片 */
 .store-info-card {
@@ -41,26 +39,10 @@
   justify-content: center;
 }
 
-.store-emoji {
-  font-size: 48rpx;
-}
-
-.store-details {
-  flex: 1;
-}
-
-.store-name {
-  font-size: 32rpx;
-  font-weight: bold;
-  color: var(--weui-FG-0);
-  margin-bottom: 8rpx;
-}
-
-.store-desc {
-  font-size: 24rpx;
-  color: var(--weui-FG-2);
-  line-height: 1.4;
-}
+.store-emoji { font-size: 48rpx; }
+.store-details { flex: 1; }
+.store-name { font-size: 32rpx; font-weight: bold; color: var(--weui-FG-0); margin-bottom: 8rpx; }
+.store-desc { font-size: 24rpx; color: var(--weui-FG-2); line-height: 1.4; }
 
 /* 图片统计 */
 .gallery-stats {
@@ -71,10 +53,7 @@
   border-radius: 12rpx;
 }
 
-.stat-item {
-  text-align: center;
-  flex: 1;
-}
+.gallery-stats .stat-item { text-align: center; flex: 1; }
 
 .stat-number {
   font-size: 36rpx;
@@ -84,15 +63,10 @@
   display: block;
 }
 
-.stat-label {
-  font-size: 22rpx;
-  color: var(--weui-FG-2);
-}
+.gallery-stats .stat-label { font-size: 22rpx; color: var(--weui-FG-2); }
 
 /* 图片网格 */
-.gallery-section {
-  padding: 0 24rpx;
-}
+.gallery-section { padding: 0 24rpx; }
 
 .section-title {
   font-size: 28rpx;
@@ -104,10 +78,7 @@
   gap: 12rpx;
 }
 
-.title-icon {
-  font-size: 24rpx;
-  color: var(--weui-BLUE);
-}
+.title-icon { font-size: 24rpx; color: var(--weui-BLUE); }
 
 .gallery-grid {
   display: grid;
@@ -126,15 +97,8 @@
   transition: all 0.3s ease;
 }
 
-.gallery-item:active {
-  transform: scale(0.95);
-}
-
-.gallery-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+.gallery-item:active { transform: scale(0.95); }
+.gallery-image { width: 100%; height: 100%; object-fit: cover; }
 
 .gallery-placeholder {
   width: 100%;
@@ -146,16 +110,8 @@
   color: var(--weui-FG-2);
 }
 
-.placeholder-icon {
-  font-size: 48rpx;
-  margin-bottom: 8rpx;
-}
-
-.placeholder-text {
-  font-size: 20rpx;
-  text-align: center;
-  padding: 0 12rpx;
-}
+.gallery-placeholder .placeholder-icon { font-size: 48rpx; margin-bottom: 8rpx; }
+.placeholder-text { font-size: 20rpx; text-align: center; padding: 0 12rpx; }
 
 /* 图片操作按钮 */
 .image-actions {
@@ -168,10 +124,7 @@
   transition: opacity 0.3s ease;
 }
 
-.gallery-item:hover .image-actions,
-.gallery-item:active .image-actions {
-  opacity: 1;
-}
+.gallery-item:active .image-actions { opacity: 1; }
 
 .action-btn {
   width: 48rpx;
@@ -186,13 +139,8 @@
   backdrop-filter: blur(4rpx);
 }
 
-.action-btn.delete {
-  background: rgba(255, 59, 48, 0.8);
-}
-
-.action-btn.set-cover {
-  background: rgba(7, 193, 96, 0.8);
-}
+.action-btn.delete { background: rgba(255, 59, 48, 0.8); }
+.action-btn.set-cover { background: rgba(7, 193, 96, 0.8); }
 
 /* 封面标识 */
 .cover-badge {
@@ -224,23 +172,9 @@
   background: rgba(16, 174, 255, 0.05);
 }
 
-.upload-icon {
-  font-size: 64rpx;
-  color: var(--weui-FG-2);
-  margin-bottom: 16rpx;
-}
-
-.upload-text {
-  font-size: 28rpx;
-  color: var(--weui-FG-0);
-  margin-bottom: 8rpx;
-}
-
-.upload-hint {
-  font-size: 22rpx;
-  color: var(--weui-FG-2);
-  line-height: 1.4;
-}
+.upload-area .upload-icon { font-size: 64rpx; color: var(--weui-FG-2); margin-bottom: 16rpx; }
+.upload-text { font-size: 28rpx; color: var(--weui-FG-0); margin-bottom: 8rpx; }
+.upload-hint { font-size: 22rpx; color: var(--weui-FG-2); line-height: 1.4; }
 
 /* 图片预览模态框 */
 .preview-modal {
@@ -256,11 +190,7 @@
   z-index: 1000;
 }
 
-.preview-image {
-  max-width: 90%;
-  max-height: 80%;
-  border-radius: 12rpx;
-}
+.preview-image { max-width: 90%; max-height: 80%; border-radius: 12rpx; }
 
 .preview-close {
   position: absolute;
@@ -279,15 +209,6 @@
 }
 
 /* 加载状态 */
-.loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 80rpx;
-  color: var(--weui-FG-2);
-}
-
 .loading-icon {
   font-size: 48rpx;
   margin-bottom: 16rpx;
@@ -299,7 +220,7 @@
   to { transform: rotate(360deg); }
 }
 
-/* 空状态 */
+/* 空图库 */
 .empty-gallery {
   display: flex;
   flex-direction: column;
@@ -309,32 +230,12 @@
   color: var(--weui-FG-2);
 }
 
-.empty-icon {
-  font-size: 80rpx;
-  margin-bottom: 20rpx;
-}
-
-.empty-text {
-  font-size: 28rpx;
-  color: var(--weui-FG-2);
-  margin-bottom: 30rpx;
-}
-
-/* 响应式适配 */
+/* 响应式 */
 @media (max-width: 750rpx) {
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12rpx;
-  }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12rpx; }
 }
 
 @media (max-width: 500rpx) {
-  .gallery-grid {
-    grid-template-columns: 1fr;
-    gap: 16rpx;
-  }
-  
-  .gallery-item {
-    aspect-ratio: 16/9;
-  }
+  .gallery-grid { grid-template-columns: 1fr; gap: 16rpx; }
+  .gallery-item { aspect-ratio: 16/9; }
 }

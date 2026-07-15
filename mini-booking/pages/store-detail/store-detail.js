@@ -2,6 +2,7 @@
 const app = getApp()
 const api = require('../../utils/api')
 const config = require('../../utils/config')
+const { safeApiCall } = require('../../utils/error-handler')
 
 Page({
   data: {
@@ -14,7 +15,9 @@ Page({
     gallery: [],
     isFavorited: false,
     descriptionTexts: [],
-    currentDescriptionIndex: 0
+    currentDescriptionIndex: 0,
+    descExpanded: false,
+    descPreviewCount: 3
   },
 
   onLoad(options) {
@@ -33,6 +36,15 @@ Page({
       currentUser: app.globalData.currentUser,
       isAdmin: app.isAdmin()
     })
+    this.startDescAutoPlay()
+  },
+
+  onHide() {
+    this.stopDescAutoPlay()
+  },
+
+  onUnload() {
+    this.stopDescAutoPlay()
   },
 
   checkFavorite(storeId) {
@@ -48,24 +60,39 @@ Page({
         const storeList = Array.isArray(stores) ? stores : []
         return storeList.find(s => s.id === storeId) || null
       }),
-      api.rooms.list(storeId)
-    ]).then(([store, rooms]) => {
+      api.rooms.list(storeId),
+      api.stores.getAlbum(storeId).catch(() => null)
+    ]).then(([store, rooms, albumData]) => {
       if (!store) {
         wx.showToast({ title: '店铺不存在', icon: 'error' })
         setTimeout(() => wx.navigateBack(), 1500)
         return
       }
 
-      // 映射状态：DB整数值 -> WXML兼容字符串
       store.status = store.status === 0 ? 'active' : 'inactive'
 
       // 处理描述文本
       const desc = store.description || ''
-      const descriptionTexts = desc ? desc.split(/[。！？\n]/).filter(s => s.trim()) : [desc]
+      const descriptionTexts = desc ? desc.split(/[。！？\n]/).filter(s => s.trim()) : (desc ? [desc] : [])
 
       // 处理相册
-      const galleryKey = `store_gallery_${storeId}`
-      const gallery = wx.getStorageSync(galleryKey) || []
+      let gallery = []
+      if (albumData) {
+        // API 返回的可能是字符串（JSON 或逗号分隔），也可能是数组
+        try {
+          if (typeof albumData === 'string') {
+            if (albumData.startsWith('[')) {
+              gallery = JSON.parse(albumData)
+            } else if (albumData.length > 0) {
+              gallery = albumData.split(',').map(s => s.trim()).filter(Boolean)
+            }
+          } else if (Array.isArray(albumData)) {
+            gallery = albumData
+          }
+        } catch (e) {
+          console.error('解析相册数据失败:', e)
+        }
+      }
 
       const roomList = Array.isArray(rooms) ? rooms.map(room => ({
         ...room,
@@ -80,11 +107,39 @@ Page({
         descriptionTexts: descriptionTexts,
         loading: false
       })
+
+      // 描述超过3段时启动自动轮播
+      if (descriptionTexts.length > 1) {
+        this.startDescAutoPlay()
+      }
     }).catch(err => {
       console.error('加载店铺详情失败:', err)
       this.setData({ loading: false })
       wx.showToast({ title: '加载失败，请重试', icon: 'none' })
     })
+  },
+
+  // 描述自动轮播
+  startDescAutoPlay() {
+    this.stopDescAutoPlay()
+    const texts = this.data.descriptionTexts
+    if (texts.length <= 1) return
+    this._descTimer = setInterval(() => {
+      const next = (this.data.currentDescriptionIndex + 1) % texts.length
+      this.setData({ currentDescriptionIndex: next })
+    }, 4000)
+  },
+
+  stopDescAutoPlay() {
+    if (this._descTimer) {
+      clearInterval(this._descTimer)
+      this._descTimer = null
+    }
+  },
+
+  // 切换描述展开/收起
+  toggleDescExpand() {
+    this.setData({ descExpanded: !this.data.descExpanded })
   },
 
   // WXML 绑定方法
@@ -133,6 +188,8 @@ Page({
 
   switchDescription(e) {
     this.setData({ currentDescriptionIndex: parseInt(e.currentTarget.dataset.index) })
+    // 手动点击后重置自动轮播计时
+    this.startDescAutoPlay()
   },
 
   navigateToRoomDetail(e) {

@@ -116,8 +116,18 @@ Page({
         // 保存登录状态
         app.login(res.user, res.token)
 
-        wx.showToast({ title: '登录成功', icon: 'success' })
-        setTimeout(() => wx.switchTab({ url: '/pages/index/index' }), 1000)
+        wx.showToast({ title: '登录成功', icon: 'success', duration: 800 })
+
+        // 登录成功后返回原页面
+        setTimeout(() => {
+          const redirect = wx.getStorageSync('loginRedirect')
+          if (redirect) {
+            wx.removeStorageSync('loginRedirect')
+            wx.reLaunch({ url: redirect })
+          } else {
+            wx.switchTab({ url: '/pages/index/index' })
+          }
+        }, 800)
       }
     }).catch(err => {
       this.setData({ logging: false })

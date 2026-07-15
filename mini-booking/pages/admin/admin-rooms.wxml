@@ -91,11 +91,14 @@
   </view>
 
   <!-- 空状态 -->
-  <view class="empty-state" wx:if="{{rooms.length === 0}}">
-    <text class="empty-icon">🏠</text>
-    <text class="empty-text">暂无房间信息</text>
-    <button class="weui-btn weui-btn_primary" bindtap="addRoom">添加第一个房间</button>
-  </view>
+  <empty-state
+    wx:if="{{rooms.length === 0}}"
+    icon="🏠"
+    title="暂无房间信息"
+    description="选择店铺后添加第一个房间"
+    actionText="添加房间"
+    bind:action="addRoom"
+  />
 
   <!-- 悬浮新增按钮 -->
   <view class="fab" bindtap="addRoom">
@@ -144,7 +147,11 @@
       
       <view class="form-group">
         <text class="form-label">可预订时间</text>
-        <input class="form-input" placeholder="如：10:00-23:00" bindinput="onFormInput" data-field="availableTimes" value="{{formData.availableTimes}}" />
+        <view class="form-time-range">
+          <input class="form-input form-time-input" placeholder="开始时间" bindinput="onFormInput" data-field="availableStart" value="{{formData.availableStart}}" />
+          <text class="form-time-sep">至</text>
+          <input class="form-input form-time-input" placeholder="结束时间" bindinput="onFormInput" data-field="availableEnd" value="{{formData.availableEnd}}" />
+        </view>
       </view>
       
       <view class="form-group">

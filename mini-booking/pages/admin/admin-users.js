@@ -155,7 +155,7 @@ Page({
   addUser() {
     this.setData({
       showEditModal: true,
-      editingUser: { id: Date.now(), role: 'CUSTOMER' },
+      editingUser: { id: 'local_' + Date.now(), name: '', phone: '', role: 'CUSTOMER' },
       roleIndex: 0
     })
   },
@@ -205,12 +205,20 @@ Page({
       content: '确定要删除此用户吗？',
       success: (res) => {
         if (res.confirm) {
-          const users = this.data.users.filter(u => u.id !== userId)
-          wx.setStorageSync('users', users.filter(u => u.id !== app.globalData.currentUser?.id))
-          this.setData({ users })
-          this.calculateStats(users)
-          this.applyFilter()
-          wx.showToast({ title: '已删除', icon: 'success' })
+          wx.showLoading({ title: '删除中...' })
+          api.users.delete(userId).then(() => {
+            wx.hideLoading()
+            wx.showToast({ title: '已删除', icon: 'success' })
+            this.loadUsers()
+          }).catch(() => {
+            wx.hideLoading()
+            // API 失败时本地删除
+            const users = this.data.users.filter(u => u.id !== userId)
+            this.setData({ users })
+            this.calculateStats(users)
+            this.applyFilter()
+            wx.showToast({ title: '已删除（本地）', icon: 'success' })
+          })
         }
       }
     })
@@ -223,19 +231,47 @@ Page({
       return
     }
 
-    let users = [...this.data.users]
-    const idx = users.findIndex(u => u.id === user.id)
-    if (idx >= 0) {
-      users[idx] = { ...users[idx], ...user }
-    } else {
-      users.push(user)
-    }
+    const userData = { name: user.name, phone: user.phone, role: user.role }
+    const isNewUser = typeof user.id === 'string' && user.id.startsWith('local_') || user.id > 1000000000000
 
-    wx.setStorageSync('users', users.filter(u => u.id !== app.globalData.currentUser?.id))
-    this.setData({ users, showEditModal: false, editingUser: {} })
-    this.calculateStats(users)
-    this.applyFilter()
-    wx.showToast({ title: '保存成功', icon: 'success' })
+    wx.showLoading({ title: '保存中...' })
+
+    const apiCall = isNewUser
+      ? api.users.create(userData)
+      : api.users.update(user.id, userData)
+
+    apiCall.then((remoteUser) => {
+      wx.hideLoading()
+      if (remoteUser) {
+        let users = [...this.data.users]
+        const idx = users.findIndex(u => u.id === user.id)
+        const savedUser = { ...remoteUser, role: (remoteUser.role || user.role).toUpperCase() }
+        if (idx >= 0) {
+          users[idx] = savedUser
+        } else {
+          users.push(savedUser)
+        }
+        this.setData({ users, showEditModal: false, editingUser: {} })
+        this.calculateStats(users)
+        this.applyFilter()
+      }
+      wx.showToast({ title: '保存成功', icon: 'success' })
+    }).catch(() => {
+      wx.hideLoading()
+      // API 失败时本地保存
+      let users = [...this.data.users]
+      const idx = users.findIndex(u => u.id === user.id)
+      if (idx >= 0) {
+        users[idx] = { ...users[idx], ...user }
+      } else {
+        user.id = `local_${Date.now()}`
+        users.push(user)
+      }
+      this.setData({ users, showEditModal: false, editingUser: {} })
+      this.calculateStats(users)
+      this.applyFilter()
+      wx.showToast({ title: '保存成功（本地）', icon: 'success' })
+    })
   },
 
   stopPropagation() {},

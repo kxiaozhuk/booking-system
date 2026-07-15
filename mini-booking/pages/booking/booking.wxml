@@ -40,17 +40,33 @@
       <!-- 时间段选择 -->
       <view class="form-group">
         <view class="form-label">时间段</view>
-        <view class="time-slots">
-          <view 
-            class="time-slot {{item.disabled ? 'disabled' : ''}} {{item.selected ? 'selected' : ''}}"
-            wx:for="{{timeSlots}}" 
-            wx:key="id"
-            bindtap="selectTimeSlot"
-            data-index="{{index}}"
-          >
-            <view class="time-range">{{item.startTime}}-{{item.endTime}}</view>
-            <view class="price">¥{{item.price}}/小时</view>
-            <view class="status" wx:if="{{item.disabled}}">{{item.statusText}}</view>
+        <!-- 快捷时长选择 -->
+        <view class="duration-presets" wx:if="{{timeSlots.length > 0}}">
+          <text class="preset-label">快捷选择：</text>
+          <view class="preset-item {{duration === item.hours ? 'active' : ''}}"
+                wx:for="{{presetDurations}}" wx:key="hours"
+                bindtap="selectPresetDuration"
+                data-hours="{{item.hours}}">
+            {{item.label}}
+          </view>
+        </view>
+        <!-- 时间段分组 -->
+        <view wx:for="{{timeSlotGroups}}" wx:key="label" class="time-group">
+          <view class="group-title">{{item.label}}</view>
+          <view class="time-slots">
+            <view 
+              class="time-slot {{slot.disabled ? 'disabled' : ''}} {{slot.selected ? 'selected' : ''}} {{slot.isPast ? 'past' : ''}} {{slot.isBooked ? 'booked' : ''}}"
+              wx:for="{{item.slots}}" 
+              wx:for-item="slot"
+              wx:key="id"
+              bindtap="selectTimeSlot"
+              data-index="{{slot.globalIndex}}"
+            >
+              <view class="time-range">{{slot.startTime}}-{{slot.endTime}}</view>
+              <view class="price">¥{{slot.price}}/小时</view>
+              <view class="status" wx:if="{{slot.disabled}}">{{slot.statusText}}</view>
+              <view class="selected-mark" wx:if="{{slot.selected}}">✓</view>
+            </view>
           </view>
         </view>
       </view>

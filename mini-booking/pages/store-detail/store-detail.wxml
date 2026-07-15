@@ -42,26 +42,33 @@
       <view class="store-description-container">
         <view class="description-carousel" wx:if="{{descriptionTexts.length > 1}}">
           <!-- 轮播文字内容 -->
-          <view class="description-text-wrapper" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
-            <view 
-              class="description-text {{index === currentDescriptionIndex ? 'show' : 'hide'}}"
-              wx:for="{{descriptionTexts}}" 
-              wx:key="index"
-              wx:for-index="index"
-            >
-              {{item}}
+          <view class="description-text-wrapper">
+            <view class="description-text show">
+              {{descriptionTexts[currentDescriptionIndex]}}
             </view>
           </view>
           
-          <!-- 轮播指示器 -->
-          <view class="carousel-indicators">
-            <view 
-              class="indicator {{index === currentDescriptionIndex ? 'active' : ''}}" 
-              wx:for="{{descriptionTexts}}" 
-              wx:key="index"
-              bindtap="switchDescription"
-              data-index="{{index}}"
-            ></view>
+          <!-- 轮播指示器 + 展开按钮 -->
+          <view class="carousel-controls">
+            <view class="carousel-indicators">
+              <view 
+                class="indicator {{index === currentDescriptionIndex ? 'active' : ''}}" 
+                wx:for="{{descriptionTexts}}" 
+                wx:key="index"
+                bindtap="switchDescription"
+                data-index="{{index}}"
+              ></view>
+            </view>
+            <view class="expand-btn" bindtap="toggleDescExpand" wx:if="{{descriptionTexts.length > 3}}">
+              {{descExpanded ? '收起' : '展开全部'}}
+            </view>
+          </view>
+          
+          <!-- 展开全部的描述文本 -->
+          <view class="description-full" wx:if="{{descExpanded}}">
+            <view class="desc-full-item" wx:for="{{descriptionTexts}}" wx:key="index">
+              {{item}}
+            </view>
           </view>
         </view>
         
@@ -97,8 +104,10 @@
   </view>
 
   <!-- 空状态 -->
-  <view class="empty-rooms" wx:if="{{rooms.length === 0}}">
-    <text class="empty-icon">🏠</text>
-    <text class="empty-text">暂无房间信息</text>
-  </view>
+  <empty-state
+    wx:if="{{rooms.length === 0}}"
+    icon="🏠"
+    title="暂无房间信息"
+    description="该店铺暂未添加房间"
+  />
 </view>

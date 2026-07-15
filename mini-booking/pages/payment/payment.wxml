@@ -43,8 +43,11 @@
   </view>
 
   <!-- 倒计时 -->
-  <view class="countdown-bar">
-    <text class="countdown-text">⏱ 支付剩余 {{countdownText}}</text>
+  <view class="countdown-bar {{countdown <= 30 ? 'urgent' : ''}}">
+    <text class="countdown-icon">⏱</text>
+    <text class="countdown-text {{countdown <= 30 ? 'urgent-text' : ''}}">
+      {{countdown <= 30 ? '即将超时：' : '支付剩余 '}}{{countdownText}}
+    </text>
   </view>
 
   <!-- 底部支付栏 -->

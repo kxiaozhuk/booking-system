@@ -48,10 +48,12 @@
     </view>
 
     <!-- 空状态 -->
-    <view class="empty-state" wx:if="{{!loading && filteredUsers.length === 0}}">
-      <text class="empty-icon">👥</text>
-      <text class="empty-text">暂无用户数据</text>
-    </view>
+    <empty-state
+      wx:if="{{!loading && filteredUsers.length === 0}}"
+      icon="👥"
+      title="暂无用户数据"
+      description="用户注册后将在此处显示"
+    />
   </view>
 
   <!-- 添加按钮 -->

@@ -43,21 +43,11 @@
   font-size: 26rpx;
 }
 
-.s-label {
-  width: 80rpx;
-  color: var(--weui-FG-2);
-  flex-shrink: 0;
-}
-
-.s-value {
-  color: var(--weui-FG-0);
-  flex: 1;
-}
+.s-label { width: 80rpx; color: var(--weui-FG-2); flex-shrink: 0; }
+.s-value { color: var(--weui-FG-0); flex: 1; }
 
 /* 支付方式 */
-.method-section {
-  margin: 0 20rpx 20rpx;
-}
+.method-section { margin: 0 20rpx 20rpx; }
 
 .section-title {
   font-size: 28rpx;
@@ -95,19 +85,10 @@
   flex-shrink: 0;
 }
 
-.pay-icon.wechat {
-  background: #07C160;
-}
+.pay-icon.wechat { background: #07C160; }
+.pay-icon.alipay { background: #1677FF; }
 
-.pay-icon.alipay {
-  background: #1677FF;
-}
-
-.method-name {
-  flex: 1;
-  font-size: 28rpx;
-  color: var(--weui-FG-0);
-}
+.method-name { flex: 1; font-size: 28rpx; color: var(--weui-FG-0); }
 
 .method-radio {
   width: 36rpx;
@@ -130,12 +111,32 @@
   border-radius: 12rpx;
   padding: 20rpx;
   text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  transition: all 0.3s ease;
 }
 
-.countdown-text {
-  font-size: 26rpx;
-  color: #e67e22;
-  font-weight: 500;
+.countdown-bar.urgent {
+  background: rgba(231, 76, 60, 0.1);
+  border: 2rpx solid rgba(231, 76, 60, 0.25);
+  animation: countdownPulse 1s ease-in-out infinite;
+}
+
+@keyframes countdownPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.015); }
+}
+
+.countdown-icon { font-size: 28rpx; }
+
+.countdown-text { font-size: 26rpx; color: #e67e22; font-weight: 500; }
+
+.countdown-text.urgent-text {
+  color: #e74c3c;
+  font-weight: 700;
+  font-size: 28rpx;
 }
 
 /* 底部栏 */
@@ -151,19 +152,6 @@
   background: var(--weui-BG-2);
   box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.08);
   z-index: 100;
-}
-
-.btn-cancel {
-  width: 180rpx;
-  height: 88rpx;
-  background: var(--weui-BG-5);
-  color: var(--weui-FG-0);
-  border-radius: 12rpx;
-  font-size: 28rpx;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .btn-pay {
@@ -185,49 +173,17 @@
   color: var(--weui-FG-2);
 }
 
+.bottom-bar .btn-cancel {
+  width: 180rpx;
+  height: 88rpx;
+}
+
 /* 页面底部留白 */
-.page {
-  padding-bottom: 160rpx;
-  box-sizing: border-box;
-}
+.page { padding-bottom: 160rpx; box-sizing: border-box; }
 
-/* 密码弹窗 */
-.modal-mask {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 200;
-}
-
+/* 密码弹窗覆盖 */
 .modal-content {
   width: 600rpx;
-  background: #fff;
-  border-radius: 20rpx;
-  overflow: hidden;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 32rpx;
-  border-bottom: 1rpx solid #f0f0f0;
-}
-
-.modal-title {
-  font-size: 32rpx;
-  font-weight: bold;
-}
-
-.modal-close {
-  font-size: 32rpx;
-  color: #999;
 }
 
 .modal-body {
@@ -252,29 +208,4 @@
   text-align: center;
   letter-spacing: 16rpx;
   box-sizing: border-box;
-}
-
-.modal-footer {
-  display: flex;
-  gap: 20rpx;
-  padding: 24rpx 32rpx;
-  border-top: 1rpx solid #f0f0f0;
-}
-
-.action-btn {
-  flex: 1;
-  padding: 20rpx 0;
-  border-radius: 10rpx;
-  font-size: 28rpx;
-  border: none;
-}
-
-.action-btn.primary {
-  background: var(--weui-BRAND);
-  color: #fff;
-}
-
-.action-btn.default {
-  background: var(--weui-BG-5);
-  color: var(--weui-FG-0);
 }

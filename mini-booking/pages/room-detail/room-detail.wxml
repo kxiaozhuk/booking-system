@@ -66,6 +66,54 @@
         {{item}}
       </view>
     </view>
+    <view class="equipment-empty" wx:if="{{equipmentList.length === 0}}">
+      <text>暂无设备信息</text>
+    </view>
+  </view>
+
+  <!-- 可预订时间段 -->
+  <view class="time-slots-section">
+    <view class="section-title">
+      <text class="title-icon">⏰</text>
+      <text>可选时间段</text>
+      <text class="section-tip">{{isToday ? '（今天）' : ''}}</text>
+    </view>
+    
+    <!-- 日期选择 -->
+    <view class="date-picker-row">
+      <picker mode="date" bindchange="onDateChange" value="{{selectedDate}}" start="{{minDate}}">
+        <view class="date-display">
+          <text class="date-text">{{selectedDate}}</text>
+          <text class="date-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+    
+    <!-- 时间段分组 -->
+    <view wx:for="{{timeSlotGroups}}" wx:key="label" class="ts-group">
+      <view class="ts-group-title">{{item.label}}</view>
+      <view class="ts-grid">
+        <view 
+          class="ts-item {{slot.available ? '' : 'unavailable'}} {{slot.isPast ? 'past' : ''}} {{slot.isBooked ? 'booked' : ''}} {{slot.selected ? 'selected' : ''}}"
+          wx:for="{{item.slots}}"
+          wx:for-item="slot"
+          wx:key="id"
+          bindtap="selectTimeSlot"
+          data-id="{{slot.id}}"
+        >
+          <text class="ts-time">{{slot.startTime}}-{{slot.endTime}}</text>
+          <text class="ts-price">¥{{slot.price}}/小时</text>
+          <view class="ts-status" wx:if="{{!slot.available || slot.isPast}}">
+            {{slot.isPast ? '已过时' : (slot.isBooked ? '已预订' : '暂不可订')}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 无可选时间段 -->
+    <view class="ts-empty" wx:if="{{availableTimeSlots.length === 0 && !loading}}">
+      <text>暂无可用时间段</text>
+    </view>
   </view>
 
   <!-- 房间描述 -->

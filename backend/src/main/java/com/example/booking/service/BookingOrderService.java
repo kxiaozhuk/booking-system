@@ -49,7 +49,8 @@ public class BookingOrderService {
                 BookingOrderStatus.PENDING_CONFIRM.name(),
                 BookingOrderStatus.PAID.name(),
                 BookingOrderStatus.CONFIRMED.name(),
-                BookingOrderStatus.IN_USE.name()
+                BookingOrderStatus.IN_USE.name(),
+                BookingOrderStatus.PENDING_REFUND.name()
         );
 
         // 冲突检测：查找时间上有重叠的阻塞订单

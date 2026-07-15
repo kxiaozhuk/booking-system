@@ -2,6 +2,7 @@
 const app = getApp()
 const api = require('../../utils/api')
 const config = require('../../utils/config')
+const { handleError } = require('../../utils/error-handler')
 
 Page({
   data: {
@@ -10,20 +11,40 @@ Page({
     searchKeyword: '',
     filteredItems: [],
     searchType: 'all',
-    loading: true
+    loading: true,
+    userLocation: null
   },
 
   onLoad() {
     this.setData({ currentUser: app.globalData.currentUser })
-    this.loadData()
+    this.initLocation()
   },
 
   onShow() {
     this.setData({ currentUser: app.globalData.currentUser })
   },
 
+  // 获取用户位置
+  initLocation() {
+    wx.getLocation({
+      type: 'gcj02',
+      success: (res) => {
+        this.setData({ userLocation: { latitude: res.latitude, longitude: res.longitude } })
+      },
+      fail: () => {
+        // 位置获取失败，使用默认数据
+        this.setData({ userLocation: null })
+      },
+      complete: () => {
+        this.loadData()
+      }
+    })
+  },
+
   loadData() {
     this.setData({ loading: true })
+
+    const favorites = wx.getStorageSync('favorites') || []
 
     api.stores.list(config.defaultTenantCode).then(stores => {
       const storeList = Array.isArray(stores) ? stores : []
@@ -33,12 +54,14 @@ Page({
         type: 'store',
         minPrice: 0,
         roomCount: 0,
-        distance: Math.floor(Math.random() * 10) + 1,
-        isFavorite: false,
-        visitCount: Math.floor(Math.random() * 20)
+        // 基于用户位置计算距离（如果可用）
+        distance: this.calcDistance(store),
+        isFavorite: favorites.includes(store.id),
+        visitCount: app.globalData.orders
+          ? app.globalData.orders.filter(o => o.storeId === store.id && o.status === 'COMPLETED').length
+          : 0
       }))
 
-      // 加载每个店铺的房间信息
       const promises = enrichedStores.map(store =>
         api.rooms.list(store.id).then(rooms => {
           const roomList = Array.isArray(rooms) ? rooms : []
@@ -62,9 +85,28 @@ Page({
         })
       })
     }).catch(err => {
-      console.error('加载数据失败:', err)
+      handleError(err, '搜索加载数据')
       this.setData({ loading: false })
     })
+  },
+
+  // 计算距离（基于用户位置 + 店铺经纬度）
+  calcDistance(store) {
+    const userLoc = this.data.userLocation
+    if (!userLoc || !store.latitude || !store.longitude) {
+      // 无位置信息时返回估算值
+      return store.distance || (Math.floor(Math.random() * 10) + 1)
+    }
+    // Haversine 公式计算两点距离
+    const R = 6371
+    const dLat = (store.latitude - userLoc.latitude) * Math.PI / 180
+    const dLon = (store.longitude - userLoc.longitude) * Math.PI / 180
+    const a = Math.sin(dLat / 2) ** 2 +
+      Math.cos(userLoc.latitude * Math.PI / 180) *
+      Math.cos(store.latitude * Math.PI / 180) *
+      Math.sin(dLon / 2) ** 2
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+    return parseFloat((R * c).toFixed(1))
   },
 
   switchSearchType(e) {

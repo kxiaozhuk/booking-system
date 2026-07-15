@@ -1,35 +1,8 @@
 /* pages/admin/admin-users.wxss */
 
-/* 统计概览 */
-.stats-row {
-  display: flex;
-  background: var(--weui-BG-2);
-  margin: 20rpx;
-  border-radius: 16rpx;
-  padding: 24rpx 8rpx;
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
-}
-
-.stat-item {
-  flex: 1;
-  text-align: center;
-}
-
+/* 页面特定覆盖 */
 .stat-item.active .stat-value {
   color: var(--weui-BRAND);
-}
-
-.stat-value {
-  display: block;
-  font-size: 40rpx;
-  font-weight: bold;
-  color: var(--weui-FG-0);
-  margin-bottom: 6rpx;
-}
-
-.stat-label {
-  font-size: 22rpx;
-  color: var(--weui-FG-2);
 }
 
 /* 搜索栏 */
@@ -149,18 +122,6 @@
   color: var(--weui-BLUE);
 }
 
-/* 行内图标按钮 */
-.icon-btn {
-  width: 48rpx;
-  height: 48rpx;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 26rpx;
-  flex-shrink: 0;
-}
-
 /* 店长查看订单链接 */
 .card-actions {
   padding-top: 16rpx;
@@ -174,60 +135,9 @@
   padding: 8rpx 0;
 }
 
-/* 浮动添加按钮 */
-.fab {
-  position: fixed;
-  bottom: 40rpx;
-  right: 40rpx;
-  width: 100rpx;
-  height: 100rpx;
-  background: var(--weui-BRAND);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8rpx 24rpx rgba(7, 193, 96, 0.35);
-  z-index: 99;
-}
-
-.fab-icon {
-  font-size: 48rpx;
-  color: #fff;
-  font-weight: 300;
-}
-
 /* 编辑弹窗 */
-.modal-mask {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 200;
-}
-
 .modal-content {
   width: 600rpx;
-  background: #fff;
-  border-radius: 20rpx;
-  overflow: hidden;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 32rpx;
-  border-bottom: 1rpx solid #f0f0f0;
-}
-
-.modal-title {
-  font-size: 32rpx;
-  font-weight: bold;
 }
 
 .close-btn {
@@ -249,11 +159,8 @@
 }
 
 .form-label {
-  display: block;
   font-size: 26rpx;
-  color: var(--weui-FG-0);
   margin-bottom: 12rpx;
-  font-weight: 500;
 }
 
 .form-input {
@@ -281,31 +188,8 @@
   box-sizing: border-box;
 }
 
-.modal-footer {
-  display: flex;
-  gap: 20rpx;
-  padding: 24rpx 32rpx;
-  border-top: 1rpx solid #f0f0f0;
-}
-
 .modal-footer .action-btn {
   flex: 1;
   padding: 20rpx 0;
   font-size: 28rpx;
-}
-
-/* 空状态 */
-.empty-state {
-  text-align: center;
-  padding: 120rpx 40rpx;
-}
-
-.empty-icon {
-  font-size: 80rpx;
-}
-
-.empty-text {
-  font-size: 28rpx;
-  color: var(--weui-FG-2);
-  margin-top: 20rpx;
 }

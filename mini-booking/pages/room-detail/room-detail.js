@@ -2,6 +2,7 @@
 const app = getApp()
 const api = require('../../utils/api')
 const config = require('../../utils/config')
+const { handleError } = require('../../utils/error-handler')
 
 Page({
   data: {
@@ -9,25 +10,26 @@ Page({
     room: {},
     store: {},
     availableTimeSlots: [],
+    timeSlotGroups: [],
     selectedDate: '',
     minDate: '',
-    todayBookings: [],
     isToday: true,
     selectedSlotId: null,
-    equipmentList: []
+    equipmentList: [],
+    loading: false
   },
 
   onLoad(options) {
     const roomId = parseInt(options.id || options.roomId)
     this.setData({ roomId: roomId })
-    this.loadRoomDetail(roomId)
     this.initDatePicker()
+    this.loadRoomDetail(roomId)
   },
 
   loadRoomDetail(roomId) {
+    this.setData({ loading: true })
     wx.showLoading({ title: '加载中...' })
 
-    // 并行加载房间和店铺数据
     Promise.all([
       api.rooms.list(),
       api.stores.list(config.defaultTenantCode)
@@ -46,12 +48,12 @@ Page({
       const store = storeList.find(s => s.id === room.storeId) || {}
       const equipmentList = room.equipment ? room.equipment.split(/[,，、\n]/).filter(item => item.trim()) : []
 
-      this.setData({ room, store, equipmentList })
+      this.setData({ room, store, equipmentList, loading: false })
       this.generateTimeSlots()
     }).catch(err => {
       wx.hideLoading()
-      console.error('加载房间失败:', err)
-      wx.showToast({ title: '加载失败，请重试', icon: 'none' })
+      handleError(err, '加载房间详情')
+      this.setData({ loading: false })
     })
   },
 
@@ -66,26 +68,68 @@ Page({
   },
 
   generateTimeSlots() {
-    const slots = []
     const store = this.data.store
     const room = this.data.room
     const openTime = store.openTime || room.availableStart || '10:00:00'
     const closeTime = store.closeTime || room.availableEnd || '23:00:00'
     const startHour = parseInt(openTime.split(':')[0])
     const endHour = parseInt(closeTime.split(':')[0])
+    const isToday = this.data.isToday
+    const now = new Date()
+    const currentHour = now.getHours()
 
+    const slots = []
     let slotIndex = 0
     for (let hour = startHour; hour < endHour; hour++) {
+      const isPast = isToday && hour <= currentHour
+      const roomAvailable = room.status === 1 || room.status === '1'
       slots.push({
         id: `slot-${slotIndex++}`,
-        startTime: `${hour.toString().padStart(2, '0')}:00`,
-        endTime: `${(hour + 1).toString().padStart(2, '0')}:00`,
+        startTime: `${String(hour).padStart(2, '0')}:00`,
+        endTime: `${String(hour + 1).padStart(2, '0')}:00`,
+        hour: hour,
         price: room.hourlyPrice || 0,
-        available: room.status === 1 || room.status === '1'
+        available: roomAvailable && !isPast,
+        isPast: isPast,
+        isBooked: false,
+        selected: false
       })
     }
 
-    this.setData({ availableTimeSlots: slots })
+    // 通过 API 检查已预订的时间段
+    api.orders.bookSlots(this.data.roomId, this.data.selectedDate).then(bookedSlots => {
+      if (Array.isArray(bookedSlots)) {
+        const bookedHours = new Set()
+        bookedSlots.forEach(bs => {
+          const h = bs.hour || (bs.startTime ? parseInt(bs.startTime.split(':')[0]) : null)
+          if (h !== null) bookedHours.add(h)
+        })
+        slots.forEach(s => {
+          if (bookedHours.has(s.hour)) {
+            s.available = false
+            s.isBooked = true
+          }
+        })
+      }
+      const timeSlotGroups = this.groupSlotsByPeriod(slots)
+      this.setData({ availableTimeSlots: slots, timeSlotGroups })
+    }).catch(() => {
+      // API 失败时保持原状态
+      const timeSlotGroups = this.groupSlotsByPeriod(slots)
+      this.setData({ availableTimeSlots: slots, timeSlotGroups })
+    })
+  },
+
+  // 时段分组（复用 booking 页面的逻辑）
+  groupSlotsByPeriod(slots) {
+    const groups = []
+    const morning = slots.filter(s => s.hour >= 6 && s.hour < 12)
+    const afternoon = slots.filter(s => s.hour >= 12 && s.hour < 18)
+    const evening = slots.filter(s => s.hour >= 18 || s.hour < 6)
+    if (morning.length > 0) groups.push({ label: '☀️ 上午', slots: morning })
+    if (afternoon.length > 0) groups.push({ label: '🌤 下午', slots: afternoon })
+    if (evening.length > 0) groups.push({ label: '🌙 晚上', slots: evening })
+    return groups
   },
 
   onDateChange(e) {
@@ -93,8 +137,10 @@ Page({
     const today = new Date().toISOString().split('T')[0]
     this.setData({
       selectedDate: selectedDate,
-      isToday: selectedDate === today
+      isToday: selectedDate === today,
+      selectedSlotId: null
     })
+    this.generateTimeSlots()
   },
 
   selectTimeSlot(e) {
@@ -102,7 +148,7 @@ Page({
     const slot = this.data.availableTimeSlots.find(s => s.id === slotId)
 
     if (!slot || !slot.available) {
-      wx.showToast({ title: '该时段不可预订', icon: 'error' })
+      wx.showToast({ title: '该时段不可预订', icon: 'none' })
       return
     }
 
@@ -111,9 +157,11 @@ Page({
       ...s,
       selected: s.id === newSelectedId
     }))
+    const timeSlotGroups = this.groupSlotsByPeriod(slots)
 
     this.setData({
       availableTimeSlots: slots,
+      timeSlotGroups: timeSlotGroups,
       selectedSlotId: newSelectedId
     })
 

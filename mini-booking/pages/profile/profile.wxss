@@ -73,6 +73,55 @@
   flex-shrink: 0;
 }
 
+/* 订单统计概览条 */
+
+.order-stats-bar {
+  display: flex;
+  align-items: center;
+  background: var(--weui-BG-2);
+  padding: 24rpx 16rpx;
+  margin-bottom: 24rpx;
+  border-radius: 0;
+}
+
+.stat-cell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--weui-FG-0);
+}
+
+.stat-value.warn {
+  color: #e67e22;
+}
+
+.stat-value.primary {
+  color: var(--weui-BLUE, #1989FA);
+}
+
+.stat-value.success {
+  color: var(--weui-BRAND, #07C160);
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: var(--weui-FG-2);
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 48rpx;
+  background: var(--weui-FG-4);
+  flex-shrink: 0;
+}
+
 /* 登录提示 */
 .login-box {
   display: flex;
